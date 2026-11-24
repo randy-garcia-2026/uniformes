@@ -397,8 +397,8 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
   }
   .portada__acciones { gap: 14px; }
 
-  .seccion { padding-block: 112px; }
-  .seccion__encabezado { margin-bottom: 64px; }
+  .seccion { padding-block: 64px; }
+  .seccion__encabezado { margin-bottom: 40px; }
 
   /* Servicios: 2 columnas, imagen siempre a la izquierda; el quinto ocupa el ancho completo */
   .servicios__lista { grid-template-columns: 1fr 1fr; column-gap: 56px; }
@@ -417,7 +417,7 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
   .condicion { grid-template-columns: 11.5rem 1fr; gap: 16px; }
 
   /* Raíz: ilustración chica a la izquierda y texto desplazado */
-  .raiz { padding-block: 72px; }
+  .raiz { padding-block: 56px; }
   .raiz__rejilla { grid-template-columns: 240px 1fr; gap: 64px; align-items: center; }
   .marco--grande { width: 240px; }
 

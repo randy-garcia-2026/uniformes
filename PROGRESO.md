@@ -83,4 +83,4 @@ La línea que separa secciones (`.tejido` en `css/estilos.css`) pasó de rombos 
 
 ## Bordado en todos los cambios de sección (24-nov-2026)
 La línea de bordado `.tejido` ahora separa todas las secciones (6 en total): portada → Lo que hacemos → Prendas → Cómo cotizar → Nuestro oficio → Cotizar → pie. Se agregaron 4 en `index.html`. Aprobado por el dueño tras verlo en su navegador.
-- **Por decidir:** reducir el espacio en blanco entre secciones en escritorio (relleno de 112 px a 64 px y espacio bajo el título de 64 px a 40 px). Solo escritorio.
+- **Hecho:** se redujo el espacio en blanco entre secciones en escritorio (relleno de 112 px a 64 px, espacio bajo el título de 64 px a 40 px y "Nuestro oficio" de 72 px a 56 px). Solo escritorio; el celular no cambió. Aprobado por el dueño.
