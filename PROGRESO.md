@@ -80,3 +80,7 @@ Resumen de todo lo que falta, para retomarlo en la próxima sesión.
 
 ## Línea de bordado más elaborada (24-nov-2026)
 La línea que separa secciones (`.tejido` en `css/estilos.css`) pasó de rombos simples a un rombo doble con cruces pequeñas y puntadas, solo en tonos de verde (hoja, profundo y claro), sin degradados ni sombras. Ahora llega de lado a lado de la página (ya no tiene márgenes). Se probó y descartó una versión de colores (arcoíris); el dueño prefirió quedarse en verde. Aprobado por el dueño.
+
+## Bordado en todos los cambios de sección (24-nov-2026)
+La línea de bordado `.tejido` ahora separa todas las secciones (6 en total): portada → Lo que hacemos → Prendas → Cómo cotizar → Nuestro oficio → Cotizar → pie. Se agregaron 4 en `index.html`. Aprobado por el dueño tras verlo en su navegador.
+- **Por decidir:** reducir el espacio en blanco entre secciones en escritorio (relleno de 112 px a 64 px y espacio bajo el título de 64 px a 40 px). Solo escritorio.
