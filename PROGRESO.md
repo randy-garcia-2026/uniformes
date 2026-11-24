@@ -108,3 +108,10 @@ Aprobado por el dueño.
 - **Celular:** el espacio arriba y abajo de cada sección bajó de 72 a 40 px y bajo el título de 40 a 24 px. Escritorio no cambió.
 - **Decisión:** el texto se queda alineado a la izquierda (no justificado).
 - **Pendiente (opcional):** ponerle texto al botón de los pasos en celular ("Ver los 5 pasos" / "Ocultar los pasos"); hoy solo tiene la flecha. Probar todo en un celular real y actualizar `BRIEF.md`.
+
+## Portada con la imagen de fondo (24-nov-2026)
+Aprobado por el dueño en escritorio; el celular se revisa a continuación.
+- **Se probó y descartó:** poner la ilustración en tono verde con marco de puntadas y etiqueta "Hecho en Guatemala" (se veía mal y la imagen perdía sus colores). Se devolvió todo a como estaba.
+- **Escritorio:** la ilustración es ahora el fondo de toda la portada, con una capa verde bosque lisa y pareja encima (85 %; el valor está en la regla `.portada::before` de `css/estilos.css`). El texto va centrado, el título en dos líneas parejas (`text-wrap: balance`), los datos pequeños en una línea separados por un punto (en pantallas angostas pasan a dos líneas) y la portada baja de unos 600 px a unos 380 px.
+- **Celular:** la imagen va de borde a borde arriba y el texto debajo, sobre el verde; por revisar.
+- **Pendiente:** confirmar que la ilustración se puede usar y que es de Villa Nueva (parece generada con inteligencia artificial); revisar la portada en celular.

@@ -581,3 +581,51 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
 @media (max-width: 599px) {
   .filtro { font-size: 0.82rem; padding: 6px 12px; min-height: 36px; flex: 1 1 auto; text-align: center; }
 }
+
+/* ---------- Portada: la ilustración como escenario detrás del título (sin degradados ni sombras) ----------
+   Computadora: la imagen ocupa toda la portada con sus colores, y una capa verde bosque lisa y pareja
+   cubre todo el ancho y sostiene el título. Celular: la imagen va de borde a borde arriba y el texto debajo, sobre el verde. */
+.portada__imagen::after { display: none; }  /* sin capa encima: la imagen conserva sus colores */
+
+@media (max-width: 899px) {
+  .portada { padding-top: 0; }
+  .portada__imagen { margin-inline: calc(var(--margen) * -1); border-radius: 0; border: 0; }
+}
+
+@media (min-width: 900px) {
+  .portada { position: relative; isolation: isolate; overflow: hidden; min-height: 600px; padding-block: 72px; align-items: center; }
+  .portada__imagen {
+    position: absolute; inset: 0; z-index: -2; grid-column: auto; grid-row: auto;
+    border: 0; border-radius: 0; margin: 0;
+  }
+  .portada__imagen img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center; }
+  .portada::before {  /* capa verde bosque lisa y pareja sobre toda la imagen (cambiar el 0.85 para más o menos oscuro) */
+    content: ""; position: absolute; z-index: -1; inset: 0;
+    background: rgba(18, 35, 20, 0.85);
+  }
+}
+
+/* ---------- Portada en computadora: texto centrado sobre toda la imagen y más baja ---------- */
+@media (min-width: 900px) {
+  .portada {
+    grid-template-columns: minmax(0, 1fr); min-height: 460px; padding-block: 56px;
+    padding-left: max(60px, calc((100% - 1376px) / 2 + 60px));  /* igual que la derecha, para centrar de verdad */
+  }
+  .portada__caja { grid-column: 1; max-width: 900px; margin-inline: auto; text-align: center; }
+  .portada h1 { font-size: clamp(2.4rem, 1rem + 3vw, 4rem); }
+  .portada__apoyo { margin-inline: auto; max-width: 56ch; }
+  .portada__acciones { justify-items: center; }
+  .portada__dato { max-width: 420px; margin-inline: auto; }
+}
+
+/* ---------- Portada en computadora: más baja, título balanceado y datos en una sola línea ---------- */
+.portada__punto, .portada .punto { display: none; }
+@media (min-width: 900px) {
+  .portada { min-height: 380px; padding-block: 40px; }
+  .portada__caja { max-width: 1000px; }
+  .portada h1 { font-size: clamp(2.4rem, 1rem + 3vw, 3.6rem); text-wrap: balance; }  /* dos líneas parejas, sin palabra suelta */
+  .portada__acciones { margin-top: 20px; }
+  .portada__dato { max-width: none; margin-top: 16px; padding-top: 12px; border-top: 0; }
+  .portada .salto { display: none; }
+  .portada .punto { display: inline; }
+}
