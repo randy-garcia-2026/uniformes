@@ -49,3 +49,9 @@ Mientras el dueño no responda, las 4 decisiones se quedan como están (nada cam
 
 ## Prendas con textura de tela (21-nov-2026)
 Se rediseñaron 3 ilustraciones con tejido, costuras con puntadas y pliegues en tonos planos (sin sombras ni degradados): `camisa-formal-hombre.svg`, `pantalon.svg` y `uniforme-escolar.svg`. El dueño las aprobó y pidió dejarlas así. Las otras 11 prendas quedan como estaban; se pueden rediseñar con el mismo estilo si el dueño lo pide.
+
+## Filtro "Otros", filtros en filas y fotos realistas (24-nov-2026)
+- **Filtro "Otros":** nuevo botón al final de los filtros. Oculta la cuadrícula y muestra un recuadro "¿Necesitas otro tipo de uniforme?" con botón a WhatsApp (mensaje propio). No agrega prendas ni secciones.
+- **Filtros en celular:** ya no se deslizan; se acomodan en varias filas, más compactos y estirados para llenar el ancho (reemplaza la fila deslizable del 18-nov).
+- **Fotos realistas:** las 14 prendas de la cuadrícula y las 4 de Servicios (restaurante, camisa universitaria, polo y pantalón) usan fotos `.jpg` cuadradas de 600 px con fondo blanco, recortadas de las imágenes que entregó el dueño. Los dibujos `.svg` viejos siguen en `img/` por si se quiere volver atrás. Aprobado por el dueño.
+- **Pendiente:** confirmar que las fotos son del dueño o con permiso de uso; revisar en un celular real.

@@ -214,7 +214,7 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
 }
 
 /* ---------- Prendas por rubro: cuadrícula compacta ---------- */
-.filtros { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.filtros { display: flex; flex-wrap: wrap; gap: 6px 8px; padding-bottom: 6px; }
 .filtro { flex-shrink: 0; white-space: nowrap; }
 .filtro {
   font: inherit; font-size: 0.9rem; font-weight: 500; color: var(--cafe);
@@ -226,7 +226,7 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
 .filtros__estado { margin: 12px 0 24px; font-size: 0.85rem; color: var(--cafe-suave); }
 
 .prendas-rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.prendas-rejilla [hidden] { display: none; }
+.prendas-rejilla[hidden], .prendas-rejilla [hidden] { display: none; }
 .prenda {
   position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 10%;
   background: var(--blanco); border: 1px solid var(--linea); border-radius: 0; cursor: pointer; overflow: hidden;
@@ -241,7 +241,6 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
 .prenda:hover { border-color: var(--cafe); }
 .rubros__cierre { margin-top: 32px; font-family: var(--letra-titulo); font-size: 1.35rem; font-weight: 600; max-width: 30ch; line-height: 1.25; }
 
-@media (min-width: 900px) { .filtros { flex-wrap: wrap; overflow: visible; } }
 @media (min-width: 600px) and (max-width: 899px) { .prendas-rejilla { grid-template-columns: repeat(5, 1fr); } }
 
 /* En pantallas con cursor, el nombre se oculta hasta pasar sobre la prenda */
@@ -625,4 +624,15 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
     background: transparent; border: 0; border-radius: 0;
   }
   .portada h1 { font-size: clamp(2.2rem, 1.2rem + 2.4vw, 3.6rem); }
+}
+
+/* Recuadro del filtro "Otros": sin sombras ni degradados */
+.otros { background: #fff; border: 1px solid var(--cafe-suave); padding: 28px 24px; max-width: 640px; }
+.otros[hidden] { display: none; }
+.otros h3 { margin: 0 0 10px; }
+.otros p { margin: 0 0 20px; }
+
+/* Filtros en celular: varias filas, un poco más compactos (sin deslizar) */
+@media (max-width: 599px) {
+  .filtro { font-size: 0.82rem; padding: 6px 12px; min-height: 36px; flex: 1 1 auto; text-align: center; }
 }

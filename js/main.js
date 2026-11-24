@@ -202,12 +202,27 @@ function activarPrendas() {
   const prendas = Array.from(rejilla.querySelectorAll("li"));
   const filtros = document.querySelectorAll(".filtro");
   const estado = document.getElementById("filtros-estado");
+  const otros = document.getElementById("otros");
+  const otrosWa = document.getElementById("otros-whatsapp");
+  if (otrosWa) {
+    otrosWa.href = enlaceWhatsapp("Hola, quiero cotizar un uniforme que no está en el catálogo de Uniformes Eli.");
+    otrosWa.target = "_blank";
+    otrosWa.rel = "noopener";
+  }
 
   // Filtro por rubro
   filtros.forEach(function (boton) {
     boton.addEventListener("click", function () {
       const rubro = boton.dataset.rubro;
       filtros.forEach(function (b) { b.setAttribute("aria-pressed", String(b === boton)); });
+      // "Otros": no hay prendas, se muestra el recuadro para pedir un uniforme distinto
+      const esOtros = rubro === "Otros";
+      rejilla.hidden = esOtros;
+      if (otros) otros.hidden = !esOtros;
+      if (esOtros) {
+        estado.textContent = "Uniformes a tu medida.";
+        return;
+      }
       let visibles = 0;
       prendas.forEach(function (li) {
         const coincide = !rubro || li.dataset.rubros.split("|").includes(rubro);
