@@ -99,3 +99,12 @@ Todo aprobado por el dueño.
 - **Espacio en escritorio:** relleno de secciones de 112 a 64 px, ya anotado arriba.
 - **Error corregido:** una limpieza de estilos borró sin querer la regla del texto "¿No ves tu prenda o tu rubro?" (se veía en verde neón); ya se restauró como estaba.
 - **Pendiente:** probar todo en un celular real; actualizar `BRIEF.md` (ver arriba).
+
+## Cotiza tu uniforme más corto y con flecha en celular (24-nov-2026)
+Aprobado por el dueño.
+- **Textos más cortos:** se quitó "Cinco pasos para tener tus uniformes". Cada paso tiene título y una línea; los pasos 2 y 5 solo muestran su dato ("Mínimo 12 piezas por modelo [EJEMPLO]" y "Entrega en 10 a 15 días hábiles [EJEMPLO]"). El paso 4 ahora es "Llegamos a tu empresa / Tomamos las medidas ahí."
+- **Flecha en celular:** los 5 pasos van en un desplegable (arrancan cerrados en celular, siempre abiertos en escritorio). El formulario queda fuera del desplegable, siempre visible, porque es lo principal de la sección.
+- **Formulario:** se quitó la frase de los asteriscos y los asteriscos (los 3 campos son obligatorios).
+- **Celular:** el espacio arriba y abajo de cada sección bajó de 72 a 40 px y bajo el título de 40 a 24 px. Escritorio no cambió.
+- **Decisión:** el texto se queda alineado a la izquierda (no justificado).
+- **Pendiente (opcional):** ponerle texto al botón de los pasos en celular ("Ver los 5 pasos" / "Ocultar los pasos"); hoy solo tiene la flecha. Probar todo en un celular real y actualizar `BRIEF.md`.

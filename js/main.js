@@ -313,7 +313,7 @@ function activarAparicion() {
   elementos.forEach(function (el) { observador.observe(el); });
 }
 
-/* ---------- Desplegables solo en celular (Servicios y Cómo cotizar) ---------- */
+/* ---------- Desplegables solo en celular (Lo que hacemos y los pasos de Cotiza) ---------- */
 function activarServicios() {
   const cajas = document.querySelectorAll(".desplegable");
   if (!cajas.length) return;

@@ -184,8 +184,8 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
 .portada__dato { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--linea); font-size: 0.9rem; color: var(--cafe-suave); }
 
 /* ---------- Secciones ---------- */
-.seccion { padding-block: 72px; }
-.seccion__encabezado { margin-bottom: 40px; }
+.seccion { padding-block: 40px; }  /* celular: menos espacio en blanco entre secciones */
+.seccion__encabezado { margin-bottom: 24px; }
 .seccion__encabezado p { margin-top: 14px; max-width: 48ch; color: var(--cafe-suave); }
 .nota { margin-top: 24px; font-size: 0.9rem; color: var(--cafe-suave); }
 
@@ -282,7 +282,7 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
 .paso p { margin-top: 6px; max-width: 46ch; color: var(--cafe-suave); }
 
 /* Dato clave dentro de un paso (pedido mínimo, entrega) */
-.paso__dato { margin-top: 10px; font-size: 0.95rem; font-weight: 600; color: var(--verde); }
+.paso__dato { margin-top: 6px; font-size: 0.95rem; font-weight: 600; color: var(--verde); }
 
 /* ---------- Línea de tejido: rombo doble con puntadas y cruces, solo en tonos de verde ----------
    Dibujo propio, no copia ningún traje típico. Colores planos (sin degradados ni sombras). */
@@ -303,7 +303,7 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
 
 /* Formulario */
 .formulario { background: var(--blanco); border: 1px solid var(--linea); padding: 24px 20px 28px; }
-.formulario__ayuda { margin: 8px 0 20px; font-size: 0.9rem; color: var(--cafe-suave); }
+#titulo-formulario { margin-bottom: 20px; }  /* espacio entre el título y el primer campo */
 .campo { margin-bottom: 18px; border: 0; padding: 0; min-width: 0; }
 .campo label, .campo legend { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; padding: 0; }
 .campo input[type="text"], .campo input[type="number"], .campo select, .campo textarea {

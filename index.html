@@ -285,68 +285,71 @@
       <div class="contenedor">
         <header class="seccion__encabezado">
           <h2 id="titulo-cotizar">Cotiza tu uniforme</h2>
-          <p>Cinco pasos para tener tus uniformes.</p>
         </header>
 
         <!-- 2 columnas: pasos a la izquierda y formulario a la derecha. El contacto y el horario están en el pie. -->
         <div class="cotizar__rejilla">
+          <!-- En celular los pasos arrancan cerrados y se abren con la flecha; en computadora siempre se ven (ver js/main.js). -->
+          <details class="desplegable">
+            <summary class="desplegable__flecha">
+              <span class="solo-lectores">Mostrar u ocultar los cinco pasos</span>
+              <svg class="desplegable__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
           <ol class="pasos__lista">
             <li class="paso" data-aparece>
               <span class="paso__numero" aria-hidden="true">1</span>
               <div class="paso__texto">
                 <h3>Escríbenos o llámanos</h3>
-                <p>Cuéntanos qué prendas necesitas y para quién son.</p>
+                <p>Cuéntanos qué necesitas.</p>
               </div>
             </li>
             <li class="paso" data-aparece>
               <span class="paso__numero" aria-hidden="true">2</span>
               <div class="paso__texto">
-                <h3>Envía tu logo y las cantidades</h3>
-                <p>Mándanos el diseño que quieres bordar y cuántas piezas de cada prenda.</p>
-                <p class="paso__dato">Pedido mínimo: <span data-dato="pedidoMinimo">12</span> piezas por modelo <small class="ejemplo">[EJEMPLO]</small></p>
+                <h3>Envía tu logo y cantidades</h3>
+                <p class="paso__dato">Mínimo <span data-dato="pedidoMinimo">12</span> piezas por modelo <small class="ejemplo">[EJEMPLO]</small></p>
               </div>
             </li>
             <li class="paso" data-aparece>
               <span class="paso__numero" aria-hidden="true">3</span>
               <div class="paso__texto">
                 <h3>Recibe tu cotización</h3>
-                <p>Te respondemos por escrito, con cantidad, tela y bordado. Así sabes qué incluye antes de pagar.</p>
+                <p>Por escrito y con todo incluido.</p>
               </div>
             </li>
             <li class="paso" data-aparece>
               <span class="paso__numero" aria-hidden="true">4</span>
               <div class="paso__texto">
-                <h3>Tomamos las medidas en tu empresa</h3>
-                <p>Vamos hasta donde estás, sin que tengas que venir al taller.</p>
+                <h3>Llegamos a tu empresa</h3>
+                <p>Tomamos las medidas ahí.</p>
               </div>
             </li>
             <li class="paso" data-aparece>
               <span class="paso__numero" aria-hidden="true">5</span>
               <div class="paso__texto">
                 <h3>Recibe tus uniformes</h3>
-                <p>Te los entregamos en tu empresa.</p>
-                <p class="paso__dato">Entrega: de 10 a 15 días hábiles, después de confirmar medidas y diseño del bordado. Los pedidos grandes se acuerdan por fecha. <small class="ejemplo">[EJEMPLO]</small></p>
+                <p class="paso__dato">Entrega en 10 a 15 días hábiles <small class="ejemplo">[EJEMPLO]</small></p>
               </div>
             </li>
           </ol>
+          </details>
         <form class="formulario" id="formulario" novalidate aria-labelledby="titulo-formulario">
           <h3 id="titulo-formulario">Pide tu cotización</h3>
-          <p class="formulario__ayuda">Los campos con asterisco (*) son obligatorios.</p>
 
           <div class="campo">
-            <label for="nombre">Tu nombre *</label>
+            <label for="nombre">Tu nombre</label>
             <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Ana López" required aria-describedby="error-nombre">
             <p class="error" id="error-nombre" hidden>Escribe tu nombre.</p>
           </div>
 
           <div class="campo">
-            <label for="prenda">¿Qué uniformes necesitas? *</label>
+            <label for="prenda">¿Qué uniformes necesitas?</label>
             <input type="text" id="prenda" name="prenda" placeholder="15 camisas con el logo bordado" required aria-describedby="error-prenda">
             <p class="error" id="error-prenda" hidden>Cuéntanos qué uniformes necesitas.</p>
           </div>
 
           <div class="campo">
-            <label for="cantidad">¿Cuántas piezas por modelo? *</label>
+            <label for="cantidad">¿Cuántas piezas por modelo?</label>
             <input type="number" id="cantidad" name="cantidad" inputmode="numeric" min="12" step="1" value="12" required aria-describedby="error-cantidad">
             <p class="error" id="error-cantidad" hidden>El pedido mínimo es de <span data-dato="pedidoMinimo">12</span> piezas por modelo. Escribe un número entero de <span data-dato="pedidoMinimo">12</span> o más.</p>
           </div>
