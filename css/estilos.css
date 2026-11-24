@@ -648,3 +648,17 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
 }
 .ampliada::backdrop { background: var(--fondo-ventana); }
 .ampliada img { width: 100%; max-width: 600px; height: auto; max-height: calc(94vh - 110px); object-fit: contain; display: block; margin: 0 auto 12px; }
+
+/* ---------- Portada en celular: igual que en computadora (imagen de fondo, capa verde lisa y texto centrado encima) ---------- */
+@media (max-width: 899px) {
+  .portada { position: relative; isolation: isolate; overflow: hidden; padding-block: 48px 44px; }
+  .portada__imagen { position: absolute; inset: 0; z-index: -2; margin: 0; border: 0; border-radius: 0; }
+  .portada__imagen img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center; }
+  .portada::before {  /* misma capa verde bosque lisa que en computadora (cambiar el 0.85 para más o menos oscuro) */
+    content: ""; position: absolute; z-index: -1; inset: 0; background: rgba(18, 35, 20, 0.85);
+  }
+  .portada__caja { margin: 0; padding: 0; text-align: center; }
+  .portada__apoyo { margin-inline: auto; }
+  .portada__acciones { justify-items: center; }
+  .portada__dato { border-top: 0; margin-top: 16px; padding-top: 0; }
+}

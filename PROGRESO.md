@@ -122,3 +122,14 @@ Todo aprobado por el dueño en escritorio.
 - **Lo que hacemos (escritorio):** título y párrafo centrados; el párrafo con hasta 900 px de ancho. Se probó el título a la izquierda y el párrafo a la derecha y se descartó (el título se partía en dos líneas).
 - **Prendas:** en la ventana de detalle, la imagen de la prenda se toca para verla en grande (ventana `#ampliada`, con lupa, botón Cerrar, Esc y clic fuera). Las imágenes miden 600 × 600 px.
 - **Pendiente:** revisar el celular (portada, Lo que hacemos, ampliación); texto del botón de los pasos en celular ("Ver los 5 pasos").
+
+## Portada en celular igual que en escritorio (24-nov-2026)
+Aprobado por el dueño.
+- La portada en celular ahora usa la ilustración como fondo de toda la portada, con la misma capa verde bosque lisa (85 %) y el texto centrado encima (título, frase de apoyo, botón, teléfono y "12 años cosiendo y bordando"). Antes la imagen iba aparte, arriba. Los estilos están al final de `css/estilos.css`.
+
+**Pendientes para la próxima sesión:**
+1. Revisar en celular: "Lo que hacemos", "Prendas" (incluida la imagen ampliada) y "Cotiza tu uniforme" (el espacio entre secciones).
+2. Decidir si el botón de los pasos en celular lleva texto ("Ver los 5 pasos" / "Ocultar los pasos").
+3. Confirmar que la ilustración de la portada se puede usar y que es de Villa Nueva (parece generada con inteligencia artificial). Decidir si "Villa Nueva" se queda en el título de la pestaña, la descripción para buscadores y los datos estructurados.
+4. Actualizar `BRIEF.md` (todavía describe "Nuestro oficio", "Cómo cotizar" como sección aparte y el mapa) y las decisiones abiertas de arriba (sacar `DESIGN.md` e `image.png`, íconos de Facebook e Instagram, etc.).
+5. Antes de publicar: cambiar todos los datos [EJEMPLO] y probar en un celular real.
