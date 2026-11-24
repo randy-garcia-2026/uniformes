@@ -301,15 +301,6 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='32' viewBox='0 0 56 32'%3E%3Cpath d='M0 16 H8 M48 16 H56' stroke='%2326a200' stroke-width='1.6' stroke-dasharray='3 2.5' fill='none'/%3E%3Cpath d='M-3 13 L3 19 M3 13 L-3 19 M53 13 L59 19 M59 13 L53 19' stroke='%2379c25a' stroke-width='1.6' fill='none'/%3E%3Cpath d='M0 0 H8 L0 8Z M56 0 H48 L56 8Z M0 32 H8 L0 24Z M56 32 H48 L56 24Z' fill='%2379c25a'/%3E%3Cpath d='M28 2 L42 16 L28 30 L14 16Z' fill='none' stroke='%2326a200' stroke-width='1.8'/%3E%3Cpath d='M28 6.5 L37.5 16 L28 25.5 L18.5 16Z' fill='none' stroke='%2379c25a' stroke-width='1.4' stroke-dasharray='2.5 2'/%3E%3Cpath d='M28 10.5 L33.5 16 L28 21.5 L22.5 16Z' fill='%231c6b12'/%3E%3Cpath d='M26 16 H30 M28 14 V18' stroke='%2379c25a' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x center / 56px 32px;
 }
 
-/* ---------- Nuestra raíz ---------- */
-.raiz { padding-block: 56px; }
-.raiz__rejilla { display: grid; gap: 28px; }
-.marco--grande { justify-self: start; width: 200px; }
-.marco--grande img { width: 100%; height: auto; }
-.raiz__texto h2 { margin-bottom: 24px; }
-.raiz__texto p + p { margin-top: 16px; color: var(--cafe-suave); }
-.raiz__cita { font-family: var(--letra-titulo); font-size: clamp(1.25rem, 1.05rem + 1vw, 1.65rem); line-height: 1.45; max-width: 36ch; }
-
 /* ---------- Cotizar ---------- */
 .cotizar__rejilla { display: grid; gap: 48px; }
 .cotizar__entrada { margin-top: 14px; max-width: 40ch; color: var(--cafe-suave); }
@@ -416,11 +407,6 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
   .condiciones { padding: 36px 36px 40px; }
   .condicion { grid-template-columns: 11.5rem 1fr; gap: 16px; }
 
-  /* Raíz: ilustración chica a la izquierda y texto desplazado */
-  .raiz { padding-block: 56px; }
-  .raiz__rejilla { grid-template-columns: 240px 1fr; gap: 64px; align-items: center; }
-  .marco--grande { width: 240px; }
-
   /* Cotizar: dos columnas */
   .cotizar__rejilla { grid-template-columns: 5fr 6fr; gap: 80px; align-items: start; }
   .formulario { padding: 40px; }
@@ -486,7 +472,7 @@ h2 { font-size: clamp(2.3rem, 1.4rem + 3.6vw, 4.5rem); }
 h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125em; }
 .pie__titulo { font-family: var(--letra-texto); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--neon); }
 .cifra, .paso__numero, .servicio__texto::before { font-weight: 400; }
-.rubros__cierre, .raiz__cita, .contacto a { font-family: var(--letra-texto); font-weight: 500; letter-spacing: -0.0125em; }
+.rubros__cierre, .contacto a { font-family: var(--letra-texto); font-weight: 500; letter-spacing: -0.0125em; }
 .resalte { color: var(--neon); }
 
 /* Botones en cápsula */
@@ -510,7 +496,7 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
 .menu-boton__rayas, .menu-boton__rayas::before, .menu-boton__rayas::after { background: #fff; }
 .menu__lista a { border-bottom-color: rgba(255, 255, 255, 0.16); }
 .menu__lista a:hover { text-decoration-color: var(--neon); }
-.cabecera :focus-visible, .portada :focus-visible, .raiz :focus-visible, .pie :focus-visible { outline-color: var(--neon); }
+.cabecera :focus-visible, .portada :focus-visible, .pie :focus-visible { outline-color: var(--neon); }
 
 /* Portada: escenario verde bosque a lo ancho */
 .portada {
@@ -521,7 +507,7 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
 .portada__caja { background: var(--tinta); border-color: rgba(255, 255, 255, 0.16); border-radius: 16px; }
 .portada__apoyo { color: #dcdfe3; }
 .portada__dato { border-top-color: rgba(255, 255, 255, 0.16); color: var(--salvia); }
-.portada .ejemplo, .raiz .ejemplo, .pie .ejemplo { color: var(--salvia); }
+.portada .ejemplo, .pie .ejemplo { color: var(--salvia); }
 .portada .enlace-tel { text-decoration-color: var(--neon); }
 .portada .enlace-tel:hover { text-decoration-color: #fff; }
 
@@ -540,11 +526,6 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
 /* Cómo cotizar */
 .condiciones { background: var(--papel); border-color: var(--linea); border-radius: 16px; }
 .paso__numero { background: var(--papel); }
-
-/* Nuestro oficio: capítulo oscuro */
-.raiz { background: var(--bosque); color: #fff; }
-.raiz__texto p + p, .raiz__cita { color: inherit; }
-.raiz .marco { border-color: transparent; }
 
 /* Cotizar: banda crema */
 .cotizar { background: var(--papel); }
@@ -588,16 +569,6 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
 .desplegable[open] .desplegable__icono { transform: rotate(180deg); }
 .desplegable[open] .desplegable__flecha { margin-bottom: 8px; }
 @media (min-width: 900px) { .desplegable__flecha { display: none; } }
-
-/* ---------- Nuestro oficio: título doble (celular / computadora) y flecha sobre fondo oscuro ---------- */
-.raiz__titulo-movil { margin-bottom: 20px; }
-.raiz__titulo-pc { display: none; }
-.raiz .desplegable__flecha { border-color: rgba(255, 255, 255, 0.6); color: #fff; }
-.raiz .desplegable__flecha:hover { background: rgba(255, 255, 255, 0.12); }
-@media (min-width: 900px) {
-  .raiz__titulo-movil { display: none; }
-  .raiz__titulo-pc { display: block; }
-}
 
 /* ---------- Pie más corto: logo y contacto en una línea + horario ---------- */
 .pie__contacto { max-width: none; }
