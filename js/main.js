@@ -291,6 +291,18 @@ function activarPrendas() {
     document.getElementById("nombre").focus({ preventScroll: true });
   });
   document.getElementById("detalle-cerrar").addEventListener("click", function () { ventana.close(); });
+  // Imagen de la prenda en grande
+  const ampliada = document.getElementById("ampliada");
+  document.getElementById("detalle-ampliar").addEventListener("click", function () {
+    const chica = document.getElementById("detalle-img");
+    const grande = document.getElementById("ampliada-img");
+    grande.src = chica.src;
+    grande.alt = chica.alt;
+    ampliada.showModal();
+  });
+  document.getElementById("ampliada-cerrar").addEventListener("click", function () { ampliada.close(); });
+  ampliada.addEventListener("click", function (e) { if (e.target === ampliada) ampliada.close(); });
+
   // Clic fuera de la ventana también la cierra
   ventana.addEventListener("click", function (e) { if (e.target === ventana) ventana.close(); });
 }

@@ -618,14 +618,33 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
   .portada__dato { max-width: 420px; margin-inline: auto; }
 }
 
-/* ---------- Portada en computadora: más baja, título balanceado y datos en una sola línea ---------- */
-.portada__punto, .portada .punto { display: none; }
+/* ---------- Portada en computadora: más baja, título balanceado y dato en una sola línea ---------- */
 @media (min-width: 900px) {
   .portada { min-height: 380px; padding-block: 40px; }
   .portada__caja { max-width: 1000px; }
   .portada h1 { font-size: clamp(2.4rem, 1rem + 3vw, 3.6rem); text-wrap: balance; }  /* dos líneas parejas, sin palabra suelta */
   .portada__acciones { margin-top: 20px; }
   .portada__dato { max-width: none; margin-top: 16px; padding-top: 12px; border-top: 0; }
-  .portada .salto { display: none; }
-  .portada .punto { display: inline; }
 }
+
+/* ---------- Lo que hacemos (computadora): título y párrafo centrados, el párrafo ancho para usar el espacio ---------- */
+@media (min-width: 900px) {
+  .servicios .seccion__encabezado { text-align: center; }
+  .servicios .seccion__encabezado p { max-width: 900px; margin-inline: auto; }
+}
+
+/* ---------- Imagen de la prenda ampliada (sin sombras ni degradados) ---------- */
+.marco--ampliar { position: relative; }
+.ampliar__boton { display: block; position: relative; padding: 0; border: 0; background: none; cursor: zoom-in; line-height: 0; }
+.ampliar__lupa {  /* lupa pequeña en la esquina: avisa que se puede ampliar */
+  position: absolute; right: 6px; bottom: 6px; width: 32px; height: 32px; display: grid; place-items: center;
+  background: var(--tinta); border-radius: 50%;
+}
+.ampliar__lupa svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.ampliar__boton:focus-visible { outline: 3px solid var(--hoja); outline-offset: 2px; }
+.ampliada {
+  width: min(92vw, 640px); max-height: 94vh; padding: 16px; border: 1px solid var(--tinta); border-radius: 16px;
+  background: var(--blanco); text-align: center; overflow: auto;
+}
+.ampliada::backdrop { background: var(--fondo-ventana); }
+.ampliada img { width: 100%; max-width: 600px; height: auto; max-height: calc(94vh - 110px); object-fit: contain; display: block; margin: 0 auto 12px; }

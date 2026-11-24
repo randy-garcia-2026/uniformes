@@ -115,3 +115,10 @@ Aprobado por el dueño en escritorio; el celular se revisa a continuación.
 - **Escritorio:** la ilustración es ahora el fondo de toda la portada, con una capa verde bosque lisa y pareja encima (85 %; el valor está en la regla `.portada::before` de `css/estilos.css`). El texto va centrado, el título en dos líneas parejas (`text-wrap: balance`), los datos pequeños en una línea separados por un punto (en pantallas angostas pasan a dos líneas) y la portada baja de unos 600 px a unos 380 px.
 - **Celular:** la imagen va de borde a borde arriba y el texto debajo, sobre el verde; por revisar.
 - **Pendiente:** confirmar que la ilustración se puede usar y que es de Villa Nueva (parece generada con inteligencia artificial); revisar la portada en celular.
+
+## Portada, Lo que hacemos y prendas ampliadas (24-nov-2026)
+Todo aprobado por el dueño en escritorio.
+- **Portada:** la frase de apoyo ya no repite "Villa Nueva" (queda solo en el pie); ahora dice "Vamos hasta donde estás: tomamos las medidas y te entregamos los uniformes. Trabajamos con empresas y con particulares." Se quitó el "Pedido mínimo" de la portada (ya está en el paso 2 y en el formulario); queda "12 años cosiendo y bordando [EJEMPLO]". "Villa Nueva" sigue en el título de la pestaña, la descripción para buscadores y los datos estructurados; el dueño puede decidir si lo quiere quitar.
+- **Lo que hacemos (escritorio):** título y párrafo centrados; el párrafo con hasta 900 px de ancho. Se probó el título a la izquierda y el párrafo a la derecha y se descartó (el título se partía en dos líneas).
+- **Prendas:** en la ventana de detalle, la imagen de la prenda se toca para verla en grande (ventana `#ampliada`, con lupa, botón Cerrar, Esc y clic fuera). Las imágenes miden 600 × 600 px.
+- **Pendiente:** revisar el celular (portada, Lo que hacemos, ampliación); texto del botón de los pasos en celular ("Ver los 5 pasos").

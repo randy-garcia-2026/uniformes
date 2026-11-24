@@ -84,13 +84,12 @@
       </div>
       <div class="portada__caja">
         <h1 id="titulo-portada">Uniformes hechos a tu medida, con <span class="resalte">tu nombre y tu logo bordados</span></h1>
-        <p class="portada__apoyo">Taller de confección y bordado en Villa Nueva, Guatemala. Trabajamos con empresas y con particulares.</p>
+        <p class="portada__apoyo">Vamos hasta donde estás: tomamos las medidas y te entregamos los uniformes. Trabajamos con empresas y con particulares.</p>
         <div class="portada__acciones">
           <a class="boton" href="#cotizar" data-enlace="whatsapp">Cotizar por WhatsApp</a>
           <a class="enlace-tel" href="#cotizar" data-enlace="telefono">O llámanos al <span data-dato="telefono"></span> <small class="ejemplo">[EJEMPLO]</small></a>
         </div>
-        <p class="portada__dato">12 años cosiendo y bordando <small class="ejemplo">[EJEMPLO]</small><br class="salto"><span class="punto" aria-hidden="true"> · </span>
-          Pedido mínimo: <span data-dato="pedidoMinimo">12</span> piezas por modelo <small class="ejemplo">[EJEMPLO]</small></p>
+        <p class="portada__dato">12 años cosiendo y bordando <small class="ejemplo">[EJEMPLO]</small></p>
       </div>
     </section>
 
@@ -403,7 +402,13 @@
   <!-- VENTANA DE DETALLE DE PRENDA (se llena desde js/main.js) -->
   <dialog class="detalle" id="detalle" aria-labelledby="detalle-titulo">
     <div class="detalle__cuerpo">
-      <figure class="marco"><img id="detalle-img" src="img/pantalon.jpg" width="160" height="160" alt=""></figure>
+      <figure class="marco marco--ampliar">
+        <!-- Al tocar la imagen se abre más grande (ventana "ampliada", abajo) -->
+        <button type="button" class="ampliar__boton" id="detalle-ampliar" aria-label="Ver la imagen más grande">
+          <img id="detalle-img" src="img/pantalon.jpg" width="160" height="160" alt="">
+          <span class="ampliar__lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span>
+        </button>
+      </figure>
       <div>
         <h3 id="detalle-titulo"></h3>
         <dl class="detalle__datos">
@@ -419,6 +424,12 @@
       <button class="boton boton--claro" type="button" id="detalle-formulario">Pedirla en el formulario</button>
       <button class="boton boton--claro" type="button" id="detalle-cerrar">Cerrar</button>
     </div>
+  </dialog>
+
+  <!-- Imagen de la prenda en grande: se cierra con el botón, con Esc o tocando fuera -->
+  <dialog class="ampliada" id="ampliada" aria-label="Imagen de la prenda en grande">
+    <img id="ampliada-img" src="img/pantalon.jpg" width="600" height="600" alt="">
+    <button class="boton boton--claro" type="button" id="ampliada-cerrar">Cerrar</button>
   </dialog>
 
   <script src="js/main.js"></script>
