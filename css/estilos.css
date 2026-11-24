@@ -293,16 +293,12 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
 .cifra { order: -1; font-family: var(--letra-titulo); font-weight: 700; font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem); line-height: 1; white-space: nowrap; }
 .condiciones__nota { margin: 16px 0 20px; font-size: 0.9rem; color: var(--cafe-suave); }
 
-/* ---------- Línea de tejido: rombos unidos por una puntada, de un solo color ----------
-   El color sale de --teja (arriba). Es un dibujo propio, no copia ningún traje típico. */
+/* ---------- Línea de tejido: rombo doble con puntadas y cruces, solo en tonos de verde ----------
+   Dibujo propio, no copia ningún traje típico. Colores planos (sin degradados ni sombras). */
 .tejido {
-  height: 16px;
-  max-width: var(--ancho);
-  margin-inline: auto;
-  width: calc(100% - 2 * var(--margen));
-  background-color: var(--teja);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='16' viewBox='0 0 36 16'%3E%3Cpath d='M18 2 L25 8 L18 14 L11 8 Z' fill='none' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M0 8 H8 M28 8 H36' stroke='black' stroke-width='1.6' stroke-dasharray='3 3'/%3E%3C/svg%3E") repeat-x center / 36px 16px;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='16' viewBox='0 0 36 16'%3E%3Cpath d='M18 2 L25 8 L18 14 L11 8 Z' fill='none' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M0 8 H8 M28 8 H36' stroke='black' stroke-width='1.6' stroke-dasharray='3 3'/%3E%3C/svg%3E") repeat-x center / 36px 16px;
+  height: 32px;
+  width: 100%;  /* de lado a lado de la página */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='32' viewBox='0 0 56 32'%3E%3Cpath d='M0 16 H8 M48 16 H56' stroke='%2326a200' stroke-width='1.6' stroke-dasharray='3 2.5' fill='none'/%3E%3Cpath d='M-3 13 L3 19 M3 13 L-3 19 M53 13 L59 19 M59 13 L53 19' stroke='%2379c25a' stroke-width='1.6' fill='none'/%3E%3Cpath d='M0 0 H8 L0 8Z M56 0 H48 L56 8Z M0 32 H8 L0 24Z M56 32 H48 L56 24Z' fill='%2379c25a'/%3E%3Cpath d='M28 2 L42 16 L28 30 L14 16Z' fill='none' stroke='%2326a200' stroke-width='1.8'/%3E%3Cpath d='M28 6.5 L37.5 16 L28 25.5 L18.5 16Z' fill='none' stroke='%2379c25a' stroke-width='1.4' stroke-dasharray='2.5 2'/%3E%3Cpath d='M28 10.5 L33.5 16 L28 21.5 L22.5 16Z' fill='%231c6b12'/%3E%3Cpath d='M26 16 H30 M28 14 V18' stroke='%2379c25a' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x center / 56px 32px;
 }
 
 /* ---------- Nuestra raíz ---------- */

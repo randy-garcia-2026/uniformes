@@ -77,3 +77,6 @@ Resumen de todo lo que falta, para retomarlo en la próxima sesión.
 - Quitar del brief la sección "Raíz del dueño".
 - Borrar `img/articulos-promocionales.svg` (no se usa) y, si ya no se necesitan, los `.svg` viejos de prendas.
 - Las otras 11 prendas en dibujo (sin foto) se pueden rediseñar solo si el dueño lo pide.
+
+## Línea de bordado más elaborada (24-nov-2026)
+La línea que separa secciones (`.tejido` en `css/estilos.css`) pasó de rombos simples a un rombo doble con cruces pequeñas y puntadas, solo en tonos de verde (hoja, profundo y claro), sin degradados ni sombras. Ahora llega de lado a lado de la página (ya no tiene márgenes). Se probó y descartó una versión de colores (arcoíris); el dueño prefirió quedarse en verde. Aprobado por el dueño.
