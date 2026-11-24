@@ -1,6 +1,6 @@
 # Progreso: Uniformes Eli
 
-Última actualización: 19-nov-2026 (estilo verde bosque y desplegables en celular).
+Última actualización: 24-nov-2026 (pendientes guardados).
 
 ## Etapas terminadas
 Los archivos no numeran los mensajes de la ruta ni las rondas, así que se listan por etapa (cada una tiene su punto de restauración en Git).
@@ -55,3 +55,25 @@ Se rediseñaron 3 ilustraciones con tejido, costuras con puntadas y pliegues en 
 - **Filtros en celular:** ya no se deslizan; se acomodan en varias filas, más compactos y estirados para llenar el ancho (reemplaza la fila deslizable del 18-nov).
 - **Fotos realistas:** las 14 prendas de la cuadrícula y las 4 de Servicios (restaurante, camisa universitaria, polo y pantalón) usan fotos `.jpg` cuadradas de 600 px con fondo blanco, recortadas de las imágenes que entregó el dueño. Los dibujos `.svg` viejos siguen en `img/` por si se quiere volver atrás. Aprobado por el dueño.
 - **Pendiente:** confirmar que las fotos son del dueño o con permiso de uso; revisar en un celular real.
+
+## Pendientes guardados (24-nov-2026)
+Resumen de todo lo que falta, para retomarlo en la próxima sesión.
+
+**Cambio sin aprobar (en `css/estilos.css`, sin punto de restauración):**
+- Servicios en computadora: pasó de filas desplazadas que alternan de lado a 2 columnas con la imagen siempre a la izquierda (el quinto servicio ocupa el ancho completo). Está hecho en el archivo pero el dueño aún no lo aprueba. Siguiente paso: verlo en Chrome, que el dueño diga sí o no, y si dice sí, guardar punto de restauración en Git (si dice no, se deshace con `git checkout css/estilos.css`).
+
+**Decisiones del dueño (sigue "por el momento no hagamos nada"):**
+1. Sacar `DESIGN.md` e `image.png` de la carpeta antes de publicar.
+2. Ocultar los íconos de Facebook e Instagram hasta tener las cuentas.
+3. Prendas en celular: ¿3 miniaturas por fila o 2 columnas?
+4. Barra lateral fija de contacto además de la superior.
+
+**Antes de publicar:**
+- Confirmar que las fotos de las prendas son del dueño o tienen permiso de uso.
+- Cambiar todos los datos [EJEMPLO]: teléfono, WhatsApp, tallas, colores, logo real, Facebook e Instagram (bloque CONFIG de `js/main.js`) y los datos estructurados del `<head>` de `index.html`.
+- Probar el sitio en un celular real (desplegables, filtros, formulario, pie).
+
+**Limpieza menor (si el dueño aprueba):**
+- Quitar del brief la sección "Raíz del dueño".
+- Borrar `img/articulos-promocionales.svg` (no se usa) y, si ya no se necesitan, los `.svg` viejos de prendas.
+- Las otras 11 prendas en dibujo (sin foto) se pueden rediseñar solo si el dueño lo pide.
