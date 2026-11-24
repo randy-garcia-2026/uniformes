@@ -262,9 +262,7 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
 .boton--claro { background: transparent; color: var(--cafe); border-color: var(--cafe); }
 .boton--claro:hover { background: var(--blanco); border-color: var(--cafe); }
 
-/* ---------- Cómo cotizar ---------- */
-.pasos { border-block: 1px solid var(--linea); }
-.pasos__rejilla { display: grid; gap: 48px; }
+/* ---------- Pasos (dentro de Cotiza tu uniforme) ---------- */
 
 /* Pasos unidos por una puntada vertical */
 .pasos__lista { display: grid; }
@@ -283,15 +281,8 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
 .paso__texto { padding-top: 10px; }
 .paso p { margin-top: 6px; max-width: 46ch; color: var(--cafe-suave); }
 
-/* Recuadro de condiciones con las cifras */
-.condiciones { background: var(--blanco); border: 1px solid var(--linea); padding: 24px 20px 28px; align-self: start; }
-.condiciones h3 { margin-bottom: 8px; }
-.condiciones__lista { display: grid; }
-.condicion { display: grid; gap: 6px; align-items: center; padding-block: 18px; border-bottom: 1px solid var(--linea); }
-.condicion:first-child { border-top: 1px solid var(--linea); margin-top: 12px; }
-.condicion dt { font-size: 0.92rem; color: var(--cafe-suave); max-width: 30ch; }
-.cifra { order: -1; font-family: var(--letra-titulo); font-weight: 700; font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem); line-height: 1; white-space: nowrap; }
-.condiciones__nota { margin: 16px 0 20px; font-size: 0.9rem; color: var(--cafe-suave); }
+/* Dato clave dentro de un paso (pedido mínimo, entrega) */
+.paso__dato { margin-top: 10px; font-size: 0.95rem; font-weight: 600; color: var(--verde); }
 
 /* ---------- Línea de tejido: rombo doble con puntadas y cruces, solo en tonos de verde ----------
    Dibujo propio, no copia ningún traje típico. Colores planos (sin degradados ni sombras). */
@@ -302,20 +293,13 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
 }
 
 /* ---------- Cotizar ---------- */
-.cotizar__rejilla { display: grid; gap: 48px; }
-.cotizar__entrada { margin-top: 14px; max-width: 40ch; color: var(--cafe-suave); }
-.contacto { margin-top: 32px; display: grid; gap: 12px; }
-.contacto__rotulo { display: block; font-size: 0.85rem; color: var(--cafe-suave); }
-.contacto a { font-family: var(--letra-titulo); font-weight: 600; font-size: 1.5rem; text-decoration-color: var(--teja); text-underline-offset: 4px; text-decoration-thickness: 2px; }
-.cotizar__subtitulo { margin-top: 32px; font-size: 1.2rem; }
+.cotizar__rejilla { display: grid; gap: 32px; }
 
 .horario { margin-top: 8px; display: grid; gap: 4px; }
 .horario div { display: flex; justify-content: space-between; gap: 16px; max-width: 320px; border-bottom: 1px solid var(--linea); padding-block: 4px; }
 .horario dt { color: var(--cafe-suave); }
 .horario dd { font-weight: 500; }
 
-.mapa { margin-top: 32px; border: 1px solid var(--linea); background: var(--blanco); }
-.mapa iframe { display: block; width: 100%; height: 260px; border: 0; }
 
 /* Formulario */
 .formulario { background: var(--blanco); border: 1px solid var(--linea); padding: 24px 20px 28px; }
@@ -329,6 +313,7 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
 .campo textarea { resize: vertical; }
 .campo ::placeholder { color: var(--texto-guia); opacity: 1; }
 .campo input[aria-invalid="true"], .campo select[aria-invalid="true"], .campo textarea[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
+.campo [aria-invalid="true"]:focus-visible { outline-color: var(--error); }  /* el contorno también se pone rojo al escribir un valor no válido */
 .campo .opcion { display: flex; align-items: center; gap: 10px; font-weight: 400; min-height: 44px; margin: 0; cursor: pointer; }
 .campo .opcion input { width: 20px; height: 20px; accent-color: var(--verde); margin: 0; }
 .error { margin-top: 6px; font-size: 0.88rem; font-weight: 500; color: var(--error); }
@@ -401,14 +386,10 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
   .detalle__cuerpo { grid-template-columns: 176px 1fr; gap: 28px; padding: 32px 32px 8px; }
   .detalle__acciones { padding: 20px 32px 32px; }
 
-  /* Cómo cotizar: pasos a la izquierda y condiciones a la derecha */
-  .pasos__rejilla { grid-template-columns: 6fr 5fr; gap: 96px; align-items: start; }
-  .paso { gap: 28px; padding-bottom: 48px; }
-  .condiciones { padding: 36px 36px 40px; }
-  .condicion { grid-template-columns: 11.5rem 1fr; gap: 16px; }
-
-  /* Cotizar: dos columnas */
-  .cotizar__rejilla { grid-template-columns: 5fr 6fr; gap: 80px; align-items: start; }
+  /* Cotiza tu uniforme: pasos a la izquierda y formulario a la derecha */
+  .paso { gap: 28px; padding-bottom: 28px; }
+  .cotizar__rejilla { grid-template-columns: 6fr 5fr; column-gap: 80px; align-items: start; }
+  .formulario { position: sticky; top: calc(var(--alto-cabecera) + 24px); }  /* el formulario acompaña al bajar por los pasos */
   .formulario { padding: 40px; }
 
   .pie__rejilla { grid-template-columns: 1.3fr 1fr 1fr; gap: 64px; }
@@ -471,8 +452,8 @@ h1, h2 { font-weight: 400; line-height: 0.95; letter-spacing: -0.01em; word-spac
 h2 { font-size: clamp(2.3rem, 1.4rem + 3.6vw, 4.5rem); }
 h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125em; }
 .pie__titulo { font-family: var(--letra-texto); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--neon); }
-.cifra, .paso__numero, .servicio__texto::before { font-weight: 400; }
-.rubros__cierre, .contacto a { font-family: var(--letra-texto); font-weight: 500; letter-spacing: -0.0125em; }
+.paso__numero, .servicio__texto::before { font-weight: 400; }
+.rubros__cierre { font-family: var(--letra-texto); font-weight: 500; letter-spacing: -0.0125em; }
 .resalte { color: var(--neon); }
 
 /* Botones en cápsula */
@@ -523,8 +504,7 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
 .prenda { border-radius: 8px; }
 .prenda__nombre { background: var(--tinta); color: #fff; }
 
-/* Cómo cotizar */
-.condiciones { background: var(--papel); border-color: var(--linea); border-radius: 16px; }
+/* Pasos de la sección Cotizar (sobre la banda crema) */
 .paso__numero { background: var(--papel); }
 
 /* Cotizar: banda crema */
@@ -532,7 +512,7 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
 .formulario { border-radius: 24px; border-color: var(--linea); }
 .campo input[type="text"], .campo input[type="number"], .campo select, .campo textarea { border-radius: 6px; background: #fff; border-color: #7e8371; }
 .campo input[aria-invalid="true"], .campo select[aria-invalid="true"], .campo textarea[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
-.mapa { border-radius: 16px; overflow: hidden; }
+.campo [aria-invalid="true"]:focus-visible { outline-color: var(--error); }  /* el contorno también se pone rojo al escribir un valor no válido */
 
 /* Pie verde bosque */
 .pie { background: var(--bosque); color: #fff; padding-block: 56px 40px; }

@@ -15,6 +15,9 @@ const CONFIG = {
   telefonoNumero: "50266660123",
   telefonoVisible: "6666-0123",
 
+  // Pedido mínimo de piezas por modelo [EJEMPLO]. Se usa en la portada, en "Antes de pedir" y en el formulario.
+  pedidoMinimo: 12,
+
   // Solo la zona está aprobada (sin calle ni número)
   direccion: "Zona 5, Villa Nueva, Guatemala",
 
@@ -50,6 +53,7 @@ function rellenarDatos() {
     if (dato === "whatsapp") el.textContent = CONFIG.whatsappVisible;
     if (dato === "telefono") el.textContent = CONFIG.telefonoVisible;
     if (dato === "direccion") el.textContent = CONFIG.direccion;
+    if (dato === "pedidoMinimo") el.textContent = CONFIG.pedidoMinimo;
     if (dato === "horario") {
       el.textContent = "";
       CONFIG.horario.forEach(function (fila) {
@@ -126,11 +130,16 @@ function activarFormulario() {
   if (!form) return;
   const estado = document.getElementById("estado");
 
+  // El campo de cantidad arranca en el pedido mínimo y no acepta menos
+  const cantidad = form.elements["cantidad"];
+  cantidad.min = CONFIG.pedidoMinimo;
+  cantidad.value = CONFIG.pedidoMinimo;
+
   // Cada regla: campo, id del error y condición de validez
   const reglas = [
     { campo: "nombre", ok: function (v) { return v.trim().length > 1; } },
     { campo: "prenda", ok: function (v) { return v.trim().length > 1; } },
-    { campo: "cantidad", ok: function (v) { return /^[0-9]+$/.test(v.trim()) && Number(v) >= 1; } }
+    { campo: "cantidad", ok: function (v) { return /^[0-9]+$/.test(v.trim()) && Number(v) >= CONFIG.pedidoMinimo; } }
   ];
 
   function mostrarError(id, hay) {
@@ -153,15 +162,30 @@ function activarFormulario() {
     return !primerError;
   }
 
-  // Al corregir un campo, su aviso se quita
-  form.addEventListener("input", function (e) {
-    const campo = e.target;
+  // Revisa un campo y muestra o quita su aviso (borde rojo y mensaje)
+  function revisarCampo(campo, mostrarSiVacio) {
     const regla = reglas.find(function (r) { return r.campo === campo.name; });
-    if (regla && regla.ok(campo.value)) {
-      campo.setAttribute("aria-invalid", "false");
-      mostrarError(campo.name, false);
+    if (!regla) return;
+    const vacio = campo.value.trim() === "";
+    const valido = regla.ok(campo.value);
+    const hayError = !valido && (!vacio || mostrarSiVacio);
+    campo.setAttribute("aria-invalid", String(hayError));
+    mostrarError(campo.name, hayError);
+  }
+
+  // Cantidad: el aviso rojo sale en cuanto el número es menor al mínimo, sin esperar a enviar
+  form.addEventListener("input", function (e) {
+    if (e.target.name === "cantidad") {
+      revisarCampo(e.target, false);
+    } else {
+      // Los demás campos: al corregirlos, su aviso se quita
+      const regla = reglas.find(function (r) { return r.campo === e.target.name; });
+      if (regla && regla.ok(e.target.value)) revisarCampo(e.target, false);
     }
   });
+
+  // Al salir del campo de cantidad se revisa también si quedó vacío
+  form.elements["cantidad"].addEventListener("blur", function (e) { revisarCampo(e.target, true); });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -178,7 +202,7 @@ function activarFormulario() {
       "",
       "Nombre: " + v("nombre"),
       "Uniformes que necesita: " + v("prenda"),
-      "Cantidad: " + v("cantidad") + " piezas"
+      "Cantidad: " + v("cantidad") + " piezas por modelo"
     ];
     const url = enlaceWhatsapp(lineas.join("\n"));
 

@@ -90,7 +90,7 @@
           <a class="enlace-tel" href="#cotizar" data-enlace="telefono">O llámanos al <span data-dato="telefono"></span> <small class="ejemplo">[EJEMPLO]</small></a>
         </div>
         <p class="portada__dato">12 años cosiendo y bordando <small class="ejemplo">[EJEMPLO]</small><br>
-          Pedido mínimo: 12 piezas por modelo <small class="ejemplo">[EJEMPLO]</small></p>
+          Pedido mínimo: <span data-dato="pedidoMinimo">12</span> piezas por modelo <small class="ejemplo">[EJEMPLO]</small></p>
       </div>
     </section>
 
@@ -280,96 +280,55 @@
     <!-- LÍNEA DE TEJIDO -->
     <div class="tejido" aria-hidden="true"></div>
 
-    <!-- 4. CÓMO COTIZAR: a la izquierda los 3 pasos unidos por una puntada; a la derecha las condiciones con cifras -->
-    <section class="seccion pasos" id="como-cotizar" aria-labelledby="titulo-pasos">
+    <!-- COTIZAR: pasos con sus datos clave y formulario (sin mapa: el taller va hasta el cliente) -->
+    <section class="seccion cotizar" id="cotizar" aria-labelledby="titulo-cotizar">
       <div class="contenedor">
         <header class="seccion__encabezado">
-          <h2 id="titulo-pasos">Cómo cotizar</h2>
-          <p>Tres pasos para saber cuánto cuesta y cuándo lo recibes.</p>
+          <h2 id="titulo-cotizar">Cotiza tu uniforme</h2>
+          <p>Cinco pasos para tener tus uniformes.</p>
         </header>
 
-        <!-- En celular arranca cerrado y se abre con la flecha; en computadora siempre abierto (ver js/main.js). -->
-        <details class="desplegable" open>
-          <summary class="desplegable__flecha">
-            <span class="solo-lectores">Mostrar u ocultar los pasos para cotizar</span>
-            <svg class="desplegable__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
-          </summary>
-        <div class="pasos__rejilla">
+        <!-- 2 columnas: pasos a la izquierda y formulario a la derecha. El contacto y el horario están en el pie. -->
+        <div class="cotizar__rejilla">
           <ol class="pasos__lista">
             <li class="paso" data-aparece>
               <span class="paso__numero" aria-hidden="true">1</span>
               <div class="paso__texto">
-                <h3>Escríbenos</h3>
-                <p>Cuéntanos por WhatsApp qué prendas necesitas y para quién son.</p>
+                <h3>Escríbenos o llámanos</h3>
+                <p>Cuéntanos qué prendas necesitas y para quién son.</p>
               </div>
             </li>
             <li class="paso" data-aparece>
               <span class="paso__numero" aria-hidden="true">2</span>
               <div class="paso__texto">
-                <h3>Envía tu logo o escudo y las cantidades</h3>
+                <h3>Envía tu logo y las cantidades</h3>
                 <p>Mándanos el diseño que quieres bordar y cuántas piezas de cada prenda.</p>
+                <p class="paso__dato">Pedido mínimo: <span data-dato="pedidoMinimo">12</span> piezas por modelo <small class="ejemplo">[EJEMPLO]</small></p>
               </div>
             </li>
             <li class="paso" data-aparece>
               <span class="paso__numero" aria-hidden="true">3</span>
               <div class="paso__texto">
-                <h3>Recibe tu cotización y fecha de entrega</h3>
-                <p>Te respondemos por escrito, con cantidad, tela, bordado y fecha de entrega. Así sabes qué incluye antes de pagar. <small class="ejemplo">[EJEMPLO]</small></p>
+                <h3>Recibe tu cotización</h3>
+                <p>Te respondemos por escrito, con cantidad, tela y bordado. Así sabes qué incluye antes de pagar.</p>
+              </div>
+            </li>
+            <li class="paso" data-aparece>
+              <span class="paso__numero" aria-hidden="true">4</span>
+              <div class="paso__texto">
+                <h3>Tomamos las medidas en tu empresa</h3>
+                <p>Vamos hasta donde estás, sin que tengas que venir al taller.</p>
+              </div>
+            </li>
+            <li class="paso" data-aparece>
+              <span class="paso__numero" aria-hidden="true">5</span>
+              <div class="paso__texto">
+                <h3>Recibe tus uniformes</h3>
+                <p>Te los entregamos en tu empresa.</p>
+                <p class="paso__dato">Entrega: de 10 a 15 días hábiles, después de confirmar medidas y diseño del bordado. Los pedidos grandes se acuerdan por fecha. <small class="ejemplo">[EJEMPLO]</small></p>
               </div>
             </li>
           </ol>
-
-          <!-- Condiciones: cifras de la ficha (datos de ejemplo) -->
-          <aside class="condiciones" aria-labelledby="titulo-condiciones" data-aparece>
-            <h3 id="titulo-condiciones">Antes de pedir</h3>
-            <dl class="condiciones__lista">
-              <div class="condicion">
-                <dt>piezas por modelo es el pedido mínimo <small class="ejemplo">[EJEMPLO]</small></dt>
-                <dd class="cifra">12</dd>
-              </div>
-              <div class="condicion">
-                <dt>días hábiles de entrega, después de confirmar medidas y diseño del bordado <small class="ejemplo">[EJEMPLO]</small></dt>
-                <dd class="cifra">10 a 15</dd>
-              </div>
-            </dl>
-            <p class="condiciones__nota">Los pedidos grandes se acuerdan por fecha. <small class="ejemplo">[EJEMPLO]</small></p>
-            <a class="boton boton--completo" href="#cotizar" data-enlace="whatsapp">Cotizar por WhatsApp</a>
-          </aside>
-        </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- LÍNEA DE TEJIDO -->
-    <div class="tejido" aria-hidden="true"></div>
-
-    <!-- 6. COTIZAR -->
-    <section class="seccion cotizar" id="cotizar" aria-labelledby="titulo-cotizar">
-      <div class="contenedor cotizar__rejilla">
-
-        <div class="cotizar__info">
-          <h2 id="titulo-cotizar">Cotiza tu uniforme</h2>
-          <p class="cotizar__entrada">Cuéntanos qué necesitas y te respondemos con una cotización clara.</p>
-
-          <ul class="contacto">
-            <li><span class="contacto__rotulo">WhatsApp</span>
-              <a href="#" data-enlace="whatsapp"><span data-dato="whatsapp"></span></a> <small class="ejemplo">[EJEMPLO]</small></li>
-            <li><span class="contacto__rotulo">Teléfono</span>
-              <a href="#" data-enlace="telefono"><span data-dato="telefono"></span></a> <small class="ejemplo">[EJEMPLO]</small></li>
-            <li><span class="contacto__rotulo">Dirección</span>
-              <span data-dato="direccion"></span></li>
-          </ul>
-
-          <h3 class="cotizar__subtitulo">Horario <small class="ejemplo">[EJEMPLO]</small></h3>
-          <dl class="horario" data-dato="horario"></dl>
-
-          <!-- MAPA: Zona 5, Villa Nueva. Solo la zona está aprobada (sin calle ni número). -->
-          <div class="mapa">
-            <iframe title="Mapa de Villa Nueva, Guatemala" width="600" height="300" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=Villa+Nueva,+Guatemala&amp;z=13&amp;output=embed"></iframe>
-          </div>
-        </div>
-
         <form class="formulario" id="formulario" novalidate aria-labelledby="titulo-formulario">
           <h3 id="titulo-formulario">Pide tu cotización</h3>
           <p class="formulario__ayuda">Los campos con asterisco (*) son obligatorios.</p>
@@ -387,15 +346,15 @@
           </div>
 
           <div class="campo">
-            <label for="cantidad">¿Cuántas piezas? *</label>
-            <input type="number" id="cantidad" name="cantidad" inputmode="numeric" min="1" step="1" placeholder="15" required aria-describedby="error-cantidad">
-            <p class="error" id="error-cantidad" hidden>Escribe cuántas piezas necesitas (un número entero mayor que cero).</p>
+            <label for="cantidad">¿Cuántas piezas por modelo? *</label>
+            <input type="number" id="cantidad" name="cantidad" inputmode="numeric" min="12" step="1" value="12" required aria-describedby="error-cantidad">
+            <p class="error" id="error-cantidad" hidden>El pedido mínimo es de <span data-dato="pedidoMinimo">12</span> piezas por modelo. Escribe un número entero de <span data-dato="pedidoMinimo">12</span> o más.</p>
           </div>
 
           <button class="boton boton--completo" type="submit">Enviar por WhatsApp</button>
           <p class="formulario__nota" id="estado" role="status">Se abrirá WhatsApp con tu pedido ya escrito. Solo tienes que enviarlo.</p>
         </form>
-
+        </div>
       </div>
     </section>
 
@@ -409,7 +368,7 @@
       <div>
         <img src="img/logo.svg" width="168" height="39" loading="lazy" alt="Uniformes Eli">
         <p>Taller de confección y bordado de uniformes en Villa Nueva, Guatemala.</p>
-        <!-- Contacto en una sola línea: el detalle completo (zona y mapa) está en la sección Cotizar -->
+        <!-- Contacto en una sola línea: el horario va al lado -->
         <p class="pie__contacto">WhatsApp <a href="#" data-enlace="whatsapp"><span data-dato="whatsapp"></span></a> · Teléfono <a href="#" data-enlace="telefono"><span data-dato="telefono"></span></a> <small class="ejemplo">[EJEMPLO]</small></p>
         <p class="pie__chico">Logo provisional <small class="ejemplo">[EJEMPLO]</small></p>
       </div>

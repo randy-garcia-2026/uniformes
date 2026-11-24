@@ -88,4 +88,14 @@ La línea de bordado `.tejido` ahora separa todas las secciones (6 en total): po
 ## Nuestro oficio unido a Lo que hacemos (24-nov-2026)
 Se quitó la sección "Nuestro oficio" (con su ilustración y su banda verde bosque). Su frase ("En Uniformes Eli creemos en el trabajo bien hecho…", marcada [EJEMPLO]) ahora es la introducción de "Lo que hacemos". La página queda con 5 secciones: portada, Lo que hacemos, Prendas, Cómo cotizar y Cotiza tu uniforme, con una línea de bordado entre cada una. Se borraron los estilos que solo usaba esa sección.
 - **Decisión del dueño:** los 5 servicios se quedan como están, sin servicio 6 ni recuadro de relleno. Si algún día ofrece otro servicio real, se agrega.
-- **Pendiente:** actualizar `BRIEF.md` (todavía describe "Nuestro oficio" y la banda verde bosque en esa sección) y revisar en celular cómo se ve el desplegable de "Lo que hacemos" con la frase nueva.
+- **Pendiente:** actualizar `BRIEF.md` (todavía describe "Nuestro oficio", "Cómo cotizar" como sección aparte y el mapa) y revisar en celular cómo se ve el desplegable de "Lo que hacemos" con la frase nueva.
+
+## Cotiza tu uniforme: una sola sección (24-nov-2026)
+Todo aprobado por el dueño.
+- **Unión:** "Cómo cotizar" y "Cotiza tu uniforme" son ahora una sola sección. La página queda con 4 secciones: portada, Lo que hacemos, Prendas y Cotiza tu uniforme, con una línea de bordado entre cada una y antes del pie.
+- **Distribución (escritorio):** pasos a la izquierda y formulario a la derecha (el formulario acompaña al bajar, `position: sticky`). Se quitó el mapa de Google Maps (el taller va hasta el cliente), la dirección visible, la caja "Antes de pedir" y la caja "Contáctanos" (WhatsApp, teléfono y horario están en el pie y en la barra lateral).
+- **5 pasos:** Escríbenos o llámanos; Envía tu logo y las cantidades (pedido mínimo); Recibe tu cotización; Tomamos las medidas en tu empresa; Recibe tus uniformes (entrega de 10 a 15 días hábiles [EJEMPLO]). Los pasos 4 y 5 salen de lo que contó el dueño: el taller toma las medidas y entrega en la empresa del cliente.
+- **Pedido mínimo:** el valor vive en `pedidoMinimo` de `js/main.js` (12 [EJEMPLO]) y alimenta la portada, el paso 2 y el formulario. El campo "¿Cuántas piezas por modelo?" arranca en 12; si se escribe menos, el campo se pone rojo al instante con aviso y no deja enviar (probado con 1, 11, 12, 25, letras y vacío). El mensaje de WhatsApp dice "piezas por modelo".
+- **Espacio en escritorio:** relleno de secciones de 112 a 64 px, ya anotado arriba.
+- **Error corregido:** una limpieza de estilos borró sin querer la regla del texto "¿No ves tu prenda o tu rubro?" (se veía en verde neón); ya se restauró como estaba.
+- **Pendiente:** probar todo en un celular real; actualizar `BRIEF.md` (ver arriba).
