@@ -59,8 +59,8 @@ Se rediseñaron 3 ilustraciones con tejido, costuras con puntadas y pliegues en 
 ## Pendientes guardados (24-nov-2026)
 Resumen de todo lo que falta, para retomarlo en la próxima sesión.
 
-**Cambio sin aprobar (en `css/estilos.css`, sin punto de restauración):**
-- Servicios en computadora: pasó de filas desplazadas que alternan de lado a 2 columnas con la imagen siempre a la izquierda (el quinto servicio ocupa el ancho completo). Está hecho en el archivo pero el dueño aún no lo aprueba. Siguiente paso: verlo en Chrome, que el dueño diga sí o no, y si dice sí, guardar punto de restauración en Git (si dice no, se deshace con `git checkout css/estilos.css`).
+**Guardado (24-nov-2026):**
+- Servicios en computadora: ahora van en 2 columnas con la imagen siempre a la izquierda (el quinto ocupa el ancho completo), en lugar de filas desplazadas que alternan de lado. Guardado con punto de restauración en Git a pedido del dueño.
 
 **Decisiones del dueño (sigue "por el momento no hagamos nada"):**
 1. Sacar `DESIGN.md` e `image.png` de la carpeta antes de publicar.

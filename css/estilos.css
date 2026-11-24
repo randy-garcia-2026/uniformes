@@ -404,12 +404,10 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
   .seccion { padding-block: 112px; }
   .seccion__encabezado { margin-bottom: 64px; }
 
-  /* Servicios: filas desplazadas y con la ilustración alternando de lado */
-  .servicio { grid-template-columns: 184px 1fr; gap: 40px; align-items: center; padding-block: 32px; width: 82%; }
-  .servicio:nth-child(even) { grid-template-columns: 1fr 184px; margin-left: auto; text-align: right; }
-  .servicio:nth-child(even) .marco { order: 2; }
-  .servicio:nth-child(even) .servicio__texto p { margin-left: auto; }
-  .servicio:nth-child(3n) { width: 74%; }
+  /* Servicios: 2 columnas, imagen siempre a la izquierda; el quinto ocupa el ancho completo */
+  .servicios__lista { grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  .servicio { grid-template-columns: 140px 1fr; gap: 28px; align-items: center; padding-block: 24px; }
+  .servicio:nth-child(5) { grid-column: 1 / -1; grid-template-columns: 140px auto; justify-content: center; }
 
   /* Prendas: 7 por fila */
   .prendas-rejilla { grid-template-columns: repeat(7, 1fr); gap: 10px; }
