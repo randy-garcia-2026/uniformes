@@ -1,6 +1,6 @@
 # Progreso: Uniformes Eli
 
-Última actualización: 24-nov-2026 (pendientes guardados).
+Última actualización: 26-nov-2026 (foto de bordado y frase de portada).
 
 ## Etapas terminadas
 Los archivos no numeran los mensajes de la ruta ni las rondas, así que se listan por etapa (cada una tiene su punto de restauración en Git).
@@ -133,3 +133,17 @@ Aprobado por el dueño.
 3. Confirmar que la ilustración de la portada se puede usar y que es de Villa Nueva (parece generada con inteligencia artificial). Decidir si "Villa Nueva" se queda en el título de la pestaña, la descripción para buscadores y los datos estructurados.
 4. Actualizar `BRIEF.md` (todavía describe "Nuestro oficio", "Cómo cotizar" como sección aparte y el mapa) y las decisiones abiertas de arriba (sacar `DESIGN.md` e `image.png`, íconos de Facebook e Instagram, etc.).
 5. Antes de publicar: cambiar todos los datos [EJEMPLO] y probar en un celular real.
+
+## Foto de bordado y frase de portada (26-nov-2026)
+Todo aprobado por el dueño y guardado en Git.
+- **Foto de bordado:** el servicio 02 (Bordado de logos y escudos) usa ahora `img/bordado-detalle.jpg`, una foto realista de un bordado en rombo (hilo naranja y crema sobre tela azul), recortada a 600 × 600 px. El dibujo `bordado-detalle.svg` sigue en `img/` por si se quiere volver atrás. Ya no hay ningún uso del dibujo en la página.
+- **Frase de portada más corta:** "Uniformes hechos a tu medida, con tu nombre y logo bordados" (antes "tu nombre y tu logo"). Cambiada en `index.html` y en `BRIEF.md`.
+
+**Pendientes para la próxima sesión (se suman a los de arriba):**
+1. Confirmar que la foto del bordado, la ilustración de la portada y las fotos de las prendas son del dueño o tienen permiso de uso.
+2. Revisar en celular: "Lo que hacemos" (con la foto nueva), "Prendas" (con la imagen ampliada), "Cotiza tu uniforme" y la portada con la frase nueva.
+3. Decidir si el botón de los pasos en celular lleva texto ("Ver los 5 pasos" / "Ocultar los pasos").
+4. Decidir si "Villa Nueva" se queda en el título de la pestaña, la descripción para buscadores y los datos estructurados.
+5. Actualizar `BRIEF.md` (todavía describe "Nuestro oficio", "Cómo cotizar" como sección aparte, el mapa y el uso del dibujo de bordado).
+6. Las 4 decisiones abiertas: sacar `DESIGN.md` e `image.png`, íconos de Facebook e Instagram, prendas en celular (3 o 2 columnas) y barra lateral fija de contacto.
+7. Antes de publicar: cambiar todos los datos [EJEMPLO] por los reales y probar en un celular real.
