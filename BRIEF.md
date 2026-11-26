@@ -60,7 +60,7 @@ Aprobado el 18-nov-2026, sección por sección. Una sola página, 6 secciones m�
 
 ### 1. Portada
 - Imagen: `portada.jpg` de fondo, con capa marfil lisa.
-- Titular (mayúsculas): UNIFORMES HECHOS A TU MEDIDA, CON TU NOMBRE Y TU LOGO BORDADOS.
+- Titular (mayúsculas): UNIFORMES HECHOS A TU MEDIDA, CON TU NOMBRE Y LOGO BORDADOS.
 - Apoyo: "Taller de confección y bordado en Villa Nueva, Guatemala. Trabajamos con empresas y con particulares."
 - Botón: **Cotizar por WhatsApp**. Enlace: "O llámanos al 6666-0123 [EJEMPLO]".
 - Dato pequeño: "12 años cosiendo y bordando [EJEMPLO] · Pedido mínimo: 12 piezas por modelo [EJEMPLO]".
@@ -137,7 +137,7 @@ Aprobadas por el dueño en chat durante la revisión visual y el control de cali
 
 ## Datos aprobados
 - Dirección: Zona 5, Villa Nueva, Guatemala (se muestra con mapa de Google Maps en la sección Cotizar).
-- Frase principal de Inicio: "Uniformes hechos a tu medida, con tu nombre y tu logo bordados".
+- Frase principal de Inicio: "Uniformes hechos a tu medida, con tu nombre y logo bordados".
 
 ## Ficha del negocio
 
