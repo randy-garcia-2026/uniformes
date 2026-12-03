@@ -1,4 +1,4 @@
-# Brief de diseño: Uniformes Eli
+# Brief de diseño: Diseño y Confecciones Emmanuel
 
 Taller de confección y bordado de uniformes en Villa Nueva, Guatemala.
 
@@ -32,7 +32,7 @@ Elegida el 18-nov-2026: **A. Hilo y marfil**.
 - **Tipografías:** Lilita One (títulos grandes en mayúsculas) e Inter (texto).
 - **Línea de tejido (detalle discreto):** fila fina de rombos pequeños unidos por una puntada, como guiño al origen de Eli en San Pedro, San Marcos. Diseño propio, sin copiar ningún traje típico.
 - **Fotos e ilustraciones:** sin filtros de color. Cada una va en recuadro blanco con borde fino y esquinas rectas.
-- **Logo para la demo:** "Uniformes Eli" en Fraunces, subrayado con puntadas que terminan en el ojo de una aguja. Solo texto y un detalle, sin escudos ni marcas de terceros.
+- **Logo para la demo:** "Diseño y Confecciones Emmanuel" en Fraunces, subrayado con puntadas que terminan en el ojo de una aguja. Solo texto y un detalle, sin escudos ni marcas de terceros.
 - **Contacto:** barra lateral fija con teléfono y WhatsApp, botón de cotizar bien visible y formulario corto.
 - **Prohibido:** neón fuera de los usos permitidos (botón principal y una frase corta), degradados, sombras (tampoco en botones), efecto vidrio, marcas de agua, filas de tres tarjetas idénticas y botones "Ver más".
 - **Nota sobre `DESIGN.md`:** es una guía de estilo de otra empresa (Tomorro). Se usa solo como referencia visual: no se copian sus nombres, textos, cifras, logos ni imágenes. Si algo de la guía choca con este brief (por ejemplo, sombras o degradados), manda este brief.
@@ -54,7 +54,7 @@ Aprobado el 18-nov-2026, sección por sección. Una sola página, 6 secciones m�
 **[PENDIENTE]** ¿Barra lateral fija con teléfono y WhatsApp además de la barra superior, o solo la superior? El dueño aún no responde.
 
 ### Barra superior (fija)
-- Logo de texto: **Uniformes Eli**, con subrayado de puntadas y ojo de aguja.
+- Logo de texto: **Diseño y Confecciones Emmanuel**, con subrayado de puntadas y ojo de aguja.
 - 3 enlaces: Servicios · Para quién trabajamos · Cotizar.
 - Botón: **Cotizar por WhatsApp**.
 
@@ -97,7 +97,7 @@ Condiciones: pedido mínimo de 12 piezas por modelo; entrega de 10 a 15 días h�
 
 ### 5. Nuestro oficio (antes "Nuestra raíz")
 Imagen: `bordado-detalle.svg` (rombo bordado con aguja e hilo), con la línea de rombos arriba. Texto:
-> En Uniformes Eli creemos en el trabajo bien hecho. Cada uniforme que sale del taller lleva ese cuidado: puntadas firmes, atención a los detalles y respeto por quien lo va a vestir cada día. [EJEMPLO]
+> En Diseño y Confecciones Emmanuel creemos en el trabajo bien hecho. Cada uniforme que sale del taller lleva ese cuidado: puntadas firmes, atención a los detalles y respeto por quien lo va a vestir cada día. [EJEMPLO]
 
 Decisión del dueño (18-nov-2026): no se menciona el lugar de nacimiento de Eli ni otros datos personales en el sitio. Tampoco se usa la frase sobre hablar con quien confecciona.
 
@@ -110,7 +110,7 @@ Dos columnas (se apilan en celular). Entrada: "Cuéntanos qué necesitas y te re
 - Mapa de Google Maps de la Zona 5, Villa Nueva.
 
 ### Pie de página
-Línea de rombos arriba y tres bloques: logo con "Taller de confección y bordado de uniformes en Villa Nueva, Guatemala."; contacto (WhatsApp y teléfono [EJEMPLO], Zona 5); horario [EJEMPLO]. Línea final: "© 2026 Uniformes Eli. Los datos marcados [EJEMPLO] son de práctica y se cambiarán por los reales." Sin menú repetido ni redes sociales.
+Línea de rombos arriba y tres bloques: logo con "Taller de confección y bordado de uniformes en Villa Nueva, Guatemala."; contacto (WhatsApp y teléfono [EJEMPLO], Zona 5); horario [EJEMPLO]. Línea final: "© 2026 Diseño y Confecciones Emmanuel. Los datos marcados [EJEMPLO] son de práctica y se cambiarán por los reales." Sin menú repetido ni redes sociales.
 
 ## Decisiones de diseño del 18-nov-2026 (sesión de revisión)
 
@@ -144,7 +144,7 @@ Aprobadas por el dueño en chat durante la revisión visual y el control de cali
 Aprobada el 18-nov-2026. Todo lo marcado [EJEMPLO] es dato de práctica, no real.
 
 ### Datos generales
-- Negocio: Uniformes Eli, taller de confección y bordado de uniformes para empresas.
+- Negocio: Diseño y Confecciones Emmanuel, taller de confección y bordado de uniformes para empresas.
 - Dirección: 4.ª calle 7-35, Zona 5, Villa Nueva, Guatemala [EJEMPLO]. Solo la zona 5 está aprobada.
 - WhatsApp: 5555-0123 [EJEMPLO]
 - Teléfono: 6666-0123 [EJEMPLO]

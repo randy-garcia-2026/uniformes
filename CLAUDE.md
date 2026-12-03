@@ -1,6 +1,6 @@
-# Reglas de trabajo: Uniformes Eli
+# Reglas de trabajo: Diseño y Confecciones Emmanuel
 
-Sitio web de "Uniformes Eli", taller de confección y bordado de uniformes para empresas en Villa Nueva, Guatemala.
+Sitio web de "Diseño y Confecciones Emmanuel", taller de confección y bordado de uniformes para empresas en Villa Nueva, Guatemala.
 
 ## Reglas
 

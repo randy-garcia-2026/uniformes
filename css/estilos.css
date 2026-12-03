@@ -1,4 +1,4 @@
-/* Estilos de Uniformes Eli
+/* Estilos de Diseño y Confecciones Emmanuel
    Diseño "Verde bosque" (19-nov-2026, ver DESIGN.md): sin degradados y sin sombras.
    Los colores marfil/café/teja de arriba se reemplazan en el bloque final "TEMA VERDE BOSQUE".
    Pensado primero para celular; las reglas @media (min-width) lo adaptan a computadora. */
@@ -426,6 +426,8 @@ h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.2; }
   --musgo: #3e5b43;         /* botón oscuro al pasar el cursor */
   --neon: #68ef3f;          /* botón principal y frase destacada (poco, nunca en párrafos) */
   --neon-hover: #32d200;
+  --whatsapp: #25d366;      /* verde del botón flotante de WhatsApp (para que se reconozca) */
+  --whatsapp-hover: #1ebe5b;
   --hoja: #26a200;          /* puntadas y números sobre fondo claro */
   --papel: #f2f5eb;         /* bandas claras alternas */
   --salvia: #b7bda5;        /* texto de apoyo sobre fondo oscuro */
@@ -509,8 +511,8 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
 
 /* Cotizar: banda crema */
 .cotizar { background: var(--papel); }
-.formulario { border-radius: 24px; border-color: var(--linea); }
-.campo input[type="text"], .campo input[type="number"], .campo select, .campo textarea { border-radius: 6px; background: #fff; border-color: #7e8371; }
+.formulario { border-radius: 28px; border-color: var(--linea); }
+.campo input[type="text"], .campo input[type="number"], .campo select, .campo textarea { border-radius: 14px; background: #fff; border-color: #7e8371; }
 .campo input[aria-invalid="true"], .campo select[aria-invalid="true"], .campo textarea[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
 .campo [aria-invalid="true"]:focus-visible { outline-color: var(--error); }  /* el contorno también se pone rojo al escribir un valor no válido */
 
@@ -537,18 +539,31 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
   .menu__lista a { color: #fff; }
 }
 
-/* ---------- Desplegables en celular con flecha (Servicios y Cómo cotizar) ---------- */
+/* ---------- Pasos de Cotiza: botón pequeño "Pasos" (solo celular) ---------- */
 .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.desplegable__flecha {
-  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
-  min-height: 48px; border: 1px solid var(--tinta); border-radius: 28px; color: var(--tinta);
+.pasos-boton {
+  display: inline-flex; justify-self: start; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
+  font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--tinta);
+  background: transparent; border: 2px solid var(--tinta); border-radius: 999px; cursor: pointer;
 }
-.desplegable__flecha::-webkit-details-marker { display: none; }
-.desplegable__flecha:hover { background: var(--papel); }
-.desplegable__icono { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
-.desplegable[open] .desplegable__icono { transform: rotate(180deg); }
-.desplegable[open] .desplegable__flecha { margin-bottom: 8px; }
-@media (min-width: 900px) { .desplegable__flecha { display: none; } }
+.pasos-boton:hover { background: var(--papel); }
+.pasos-boton svg { width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.pasos-boton svg path { fill: none; }
+@media (min-width: 900px) { .pasos-boton { display: none; } }
+@media (max-width: 899px) { .cotizar__rejilla > .pasos__lista { display: none; } }  /* en celular la lista va dentro de la ventana */
+
+/* Ventana pequeña de pasos (celular) */
+.pasos-ventana { width: min(86vw, 340px); padding: 20px 18px 22px; border: 2px solid var(--tinta); border-radius: 20px; background: var(--blanco); color: var(--tinta); overflow: visible; }
+.pasos-ventana::backdrop { background: var(--fondo-ventana); }
+.pasos-ventana h3 { margin: 0 40px 16px 0; font-size: 1.25rem; }
+.pasos-ventana .paso { grid-template-columns: 40px 1fr; gap: 14px; padding-bottom: 18px; }
+.pasos-ventana .paso:last-child { padding-bottom: 0; }
+.pasos-ventana .paso::before { left: 19px; top: 46px; bottom: 6px; border-left: 2px dashed var(--hoja); }
+.pasos-ventana .paso__numero { width: 40px; height: 40px; font-size: 1.15rem; background: var(--tinta); color: #fff; border: 0; }
+.pasos-ventana .paso__texto { padding-top: 2px; }
+.pasos-ventana .paso h3 { margin: 0; font-size: 1rem; line-height: 1.25; }
+.pasos-ventana .paso p { margin-top: 2px; font-size: 0.88rem; line-height: 1.35; }
+.pasos-ventana .paso__dato { color: var(--tinta); font-weight: 600; }
 
 /* ---------- Pie más corto: logo y contacto en una línea + horario ---------- */
 .pie__contacto { max-width: none; }
@@ -661,4 +676,289 @@ h3 { font-family: var(--letra-texto); font-weight: 600; letter-spacing: -0.0125e
   .portada__apoyo { margin-inline: auto; }
   .portada__acciones { justify-items: center; }
   .portada__dato { border-top: 0; margin-top: 16px; padding-top: 0; }
+}
+
+/* ---------- Pantalla de Servicios (Lo que hacemos): ocupa toda la ventana, fondo blanco, sin sombras ---------- */
+.pantalla { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--blanco); color: var(--tinta); overflow-y: auto; overscroll-behavior: contain; }
+.pantalla__barra { position: sticky; top: 0; z-index: 1; display: flex; padding: 12px var(--margen); background: var(--papel); border-bottom: 1px solid var(--linea); }
+.pantalla__barra .contenedor { padding-inline: 0; }
+.pantalla__inicio { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 2px solid var(--tinta); border-radius: 999px; background: transparent; color: var(--tinta); cursor: pointer; }
+.pantalla__inicio:hover { background: var(--blanco); }
+.pantalla__inicio svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html:has(dialog.pantalla[open]) { overflow: hidden; }  /* la página de atrás no se mueve */
+
+/* ---------- Pie compacto en celular: poca altura, como un pie corto de una página moderna ---------- */
+@media (max-width: 899px) {
+  .pie { padding-block: 24px 20px; }
+  .pie__rejilla { gap: 14px; }
+  .pie img { width: 130px; height: auto; }
+  .pie__rejilla p { margin-top: 8px; font-size: 0.9rem; }
+  .pie__rejilla > div:first-child > p:not(.pie__contacto) { display: none; }  /* se oculta la frase y la nota del logo; el aviso de [EJEMPLO] queda en la línea final */
+  .pie__contacto a { white-space: nowrap; }   /* los números no se parten en dos líneas */
+  .pie__titulo { font-size: 0.75rem; margin-bottom: 0; }
+  .horario { margin-top: 4px; gap: 0; font-size: 0.88rem; }
+  .horario div { max-width: none; padding-block: 3px; }
+  .pie__final { margin-top: 14px; padding-top: 12px; font-size: 0.75rem; }
+}
+
+/* ---------- Portada más baja en celular: título más chico y menos espacio, para que no llene la pantalla ---------- */
+@media (max-width: 899px) {
+  .portada { padding-block: 28px 24px; }
+  .portada h1 { font-size: 1.7rem; line-height: 1.1; }
+  .portada__apoyo { margin-top: 10px; font-size: 0.92rem; line-height: 1.45; }
+  .portada__acciones { margin-top: 16px; gap: 10px; }
+  .portada__dato { margin-top: 10px; font-size: 0.8rem; }
+}
+
+/* ---------- Ventana de prenda compacta en celular: imagen chica junto al nombre, datos justos y botones más pequeños ---------- */
+@media (max-width: 899px) {
+  .detalle { width: min(92vw, 420px); }
+  .detalle__cuerpo { grid-template-columns: 96px 1fr; gap: 10px 14px; padding: 18px 16px 4px; align-items: center; }
+  .detalle__cuerpo > div { display: contents; }         /* el nombre queda junto a la imagen y los datos ocupan todo el ancho */
+  .detalle .marco { padding: 4px; }
+  .detalle .marco img { width: 86px; height: 86px; }
+  .detalle .ampliar__lupa { width: 26px; height: 26px; right: 2px; bottom: 2px; }
+  .detalle__cuerpo h3 { font-size: 1.15rem; line-height: 1.2; }
+  .detalle__datos { grid-column: 1 / -1; margin-top: 4px; gap: 6px; font-size: 0.92rem; }
+  .detalle__datos div { padding-bottom: 6px; }
+  .detalle__datos div:last-child { display: none; }       /* "Bordado": se quita en celular para ahorrar espacio */
+  .detalle__acciones { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 12px 16px 16px; }
+  .detalle__acciones .boton { padding: 10px 14px; font-size: 0.9rem; text-align: center; }
+  .detalle__acciones .boton:first-child { grid-column: 1 / -1; }   /* WhatsApp a lo ancho; debajo, formulario y cerrar */
+}
+
+/* ---------- Botón X para cerrar las ventanas emergentes (esquina superior derecha) ---------- */
+.cerrar-x { position: absolute; top: 10px; right: 10px; z-index: 2; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1.5px solid var(--tinta); border-radius: 999px; background: var(--blanco); color: var(--tinta); cursor: pointer; }
+.cerrar-x:hover { background: var(--papel); }
+.cerrar-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+/* ---------- Ventana de prenda, aún más compacta en celular ---------- */
+@media (max-width: 899px) {
+  .detalle__cuerpo { grid-template-columns: 76px 1fr; padding: 14px 14px 2px; gap: 8px 12px; }
+  .detalle .marco img { width: 66px; height: 66px; }
+  .detalle .ampliar__lupa { width: 22px; height: 22px; }
+  .detalle__cuerpo h3 { font-size: 1.05rem; padding-right: 40px; }          /* deja libre la X */
+  .detalle__datos { gap: 0; font-size: 0.85rem; }
+  .detalle__datos div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 6px; }
+  .detalle__datos dd { text-align: right; }
+  .detalle__acciones { padding: 10px 14px 14px; gap: 6px; grid-template-columns: 1fr; }
+  .detalle__acciones .boton { padding: 8px 12px; font-size: 0.82rem; }
+  .detalle__acciones .boton:first-child { grid-column: auto; }
+}
+.ampliada { padding-top: 56px; }                                  /* espacio arriba para la X */
+.ampliada img { margin-bottom: 0; max-height: calc(94vh - 90px); }
+
+/* ---------- Portada en celular, versión mínima: título y frase más chicos; sin botones (la barra fija de abajo ya tiene WhatsApp y Llamar) ---------- */
+@media (max-width: 899px) {
+  .portada { padding-block: 22px 20px; }
+  .portada h1 { font-size: 1.35rem; line-height: 1.12; }
+  .portada__apoyo { margin-top: 8px; font-size: 0.85rem; line-height: 1.4; }
+  .portada__acciones { display: none; }
+  .portada__dato { margin-top: 8px; font-size: 0.75rem; }
+}
+
+/* ---------- Celular: botones redondos flotantes (WhatsApp grande abajo, teléfono encima), en lugar de la barra de abajo ---------- */
+@media (max-width: 899px) {
+  body { padding-bottom: 0; }
+  .barra-contacto { left: auto; right: 14px; bottom: 14px; flex-direction: column-reverse; align-items: flex-end; gap: 10px; background: transparent; border: 0; }
+  .barra-contacto__enlace { flex: none; width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 999px; background: var(--tinta); color: #fff; border: 0; }
+  .barra-contacto__enlace + .barra-contacto__enlace { border-left: 0; }
+  .barra-contacto__enlace:first-child { width: 56px; height: 56px; background: var(--neon); color: var(--tinta); }   /* WhatsApp: el botón principal */
+  .barra-contacto__enlace:first-child .icono { width: 28px; height: 28px; }
+  .barra-contacto__enlace:hover { background: var(--musgo); }
+  .barra-contacto__enlace:first-child:hover { background: var(--neon-hover); }
+  .barra-contacto__enlace span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }  /* sin texto a la vista; queda para lectores de pantalla */
+}
+
+/* Celular: solo el botón flotante de WhatsApp (el teléfono queda en el pie y en la portada de computadora) */
+@media (max-width: 899px) {
+  .barra-contacto__enlace:not(:first-child) { display: none; }
+}
+
+/* Botón flotante de WhatsApp en celular: círculo verde clásico con el dibujo en blanco */
+@media (max-width: 899px) {
+  .barra-contacto__enlace:first-child { width: 60px; height: 60px; background: var(--whatsapp); color: #fff; }
+  .barra-contacto__enlace:first-child:hover { background: var(--whatsapp-hover); }
+  .barra-contacto__enlace:first-child .icono { width: 40px; height: 40px; }
+}
+
+/* Celular: poco espacio al final del pie; el © deja libre la esquina derecha para que el botón flotante no lo tape */
+@media (max-width: 899px) {
+  .pie { padding-bottom: 20px; }
+  .pie__final { padding-right: 76px; }  /* la línea de arriba sigue completa */
+}
+
+/* Portada en celular: líneas parejas y centradas (sin justificar, que deja huecos en pantallas angostas) */
+@media (max-width: 899px) {
+  .portada { padding-block: 26px 22px; }
+  .portada__caja { padding-inline: 14px; }
+  .portada h1 { font-size: 1.5rem; line-height: 1.15; text-wrap: balance; }       /* reparte las palabras en líneas del mismo largo */
+  .portada__apoyo { max-width: 32ch; margin-inline: auto; font-size: 0.9rem; line-height: 1.45; text-wrap: balance; }
+  .portada__dato { margin-top: 10px; }
+}
+
+/* Prendas en celular: título centrado y más chico; sin el párrafo de abajo (en computadora se queda) */
+@media (max-width: 899px) {
+  .rubros .seccion__encabezado { margin-bottom: 16px; text-align: center; }
+  .rubros .seccion__encabezado h2 { font-size: 1.9rem; line-height: 1.05; text-wrap: balance; }
+  .rubros .seccion__encabezado p { display: none; }
+}
+
+/* Celular: el cierre de Prendas ("¿No ves tu prenda o tu rubro?") más chico */
+@media (max-width: 899px) {
+  .rubros__cierre { margin-top: 20px; font-size: 1.05rem; line-height: 1.3; max-width: 28ch; text-wrap: balance; }
+}
+
+/* Celular: en la cuadrícula de prendas no se muestra el nombre (ya están los botones de rubro arriba); el nombre sigue en la ventana al tocar la prenda */
+@media (max-width: 899px) {
+  .prenda { padding: 12%; }
+  .prenda__nombre { display: none; }
+}
+
+/* Prendas: borde verde bosque (el mismo de los botones de rubro), más marcado pero sin exagerar */
+.prenda { border: 2px solid var(--tinta); }
+.prenda:hover { border-color: var(--musgo); }
+
+/* Celular: se quitan el aviso "Mostrando..." (queda oculto solo a la vista, para lectores de pantalla) y la nota de ejemplo de Prendas */
+@media (max-width: 899px) {
+  .filtros__estado {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .rubros .nota { display: none; }
+}
+
+/* Celular: todos los títulos de sección (Prendas, Cotiza, Lo que hacemos) con el mismo tamaño */
+@media (max-width: 899px) {
+  .seccion h2 { font-size: 1.9rem; line-height: 1.05; text-wrap: balance; }
+}
+
+/* Formulario de Cotiza: campos en forma de píldora (igual de redondeados que el botón "Pasos") */
+.campo input[type="text"], .campo input[type="number"], .campo select { border-radius: 999px; padding-inline: 20px; }
+.campo textarea { border-radius: 22px; padding-inline: 20px; }
+
+/* Celular: formulario un poco más compacto */
+@media (max-width: 899px) {
+  .formulario { padding: 20px 18px 22px; }
+  #titulo-formulario { margin-bottom: 14px; }
+  .campo { margin-bottom: 14px; }
+  .campo label, .campo legend { margin-bottom: 4px; }
+  .campo input[type="text"], .campo input[type="number"], .campo select, .campo textarea { min-height: 44px; padding-block: 9px; }
+  .formulario__nota { margin-top: 10px; }
+}
+
+/* Celular: el botón de enviar es más angosto y queda centrado */
+@media (max-width: 899px) {
+  .formulario .boton--completo { display: block; width: auto; min-width: 200px; min-height: 44px; margin-inline: auto; padding: 10px 28px; }
+  .formulario__nota { text-align: center; }
+}
+
+/* Celular: el menú de 3 rayas es un panel angosto (mitad de la pantalla) pegado a la derecha, sin el botón de WhatsApp (ya está el flotante) */
+@media (max-width: 899px) {
+  .js .menu.abierto {
+    position: absolute; top: 100%; right: var(--margen); width: 50%; max-width: 280px; min-width: 170px;
+    padding: 4px 16px; background: var(--bosque); border: 1px solid rgba(255, 255, 255, 0.16); border-top: 0; border-radius: 0 0 16px 16px;
+  }
+  .menu__lista { margin-bottom: 0; }
+  .menu__lista li:last-child a { border-bottom: 0; }
+  .menu__lista a { padding: 12px 0; }
+  .menu .boton { display: none; }
+}
+
+/* Celular: títulos de sección más chicos (todos iguales) y lista de "Lo que hacemos" más compacta */
+@media (max-width: 899px) {
+  .seccion .seccion__encabezado h2 { font-size: 1.6rem; line-height: 1.05; }
+  .servicios .seccion__encabezado { margin-bottom: 12px; }
+  .servicios .seccion__encabezado p { margin-top: 10px; font-size: 0.92rem; line-height: 1.45; }
+  .servicio { grid-template-columns: 72px 1fr; gap: 14px; padding-block: 14px; align-items: center; }
+  .servicio .marco::after { inset: 4px; border-width: 1px; }
+  .servicio__texto::before { font-size: 0.85rem; margin-bottom: 2px; }
+  .servicio__texto h3 { font-size: 1.05rem; line-height: 1.2; }
+  .servicio__texto p { margin-top: 3px; font-size: 0.88rem; line-height: 1.4; }
+}
+
+/* Celular: los títulos de todas las secciones van centrados (como en Prendas) */
+@media (max-width: 899px) {
+  .seccion .seccion__encabezado { text-align: center; }
+  .seccion .seccion__encabezado h2 { text-wrap: balance; }
+  .servicios .seccion__encabezado p { text-wrap: balance; }
+}
+
+/* Celular: la línea de diseños verdes mide la mitad de alto (el dibujo se reduce parejo) */
+@media (max-width: 899px) {
+  .tejido { height: 16px; background-size: 28px 16px; }
+}
+
+/* Celular: menos espacio en blanco entre secciones (la página es más corta) */
+@media (max-width: 899px) {
+  .seccion { padding-block: 20px; }
+  .seccion__encabezado { margin-bottom: 14px; }
+  .rubros__cierre { margin-top: 14px; }
+}
+
+/* Celular: el botón flotante se puede arrastrar (no desplaza la página mientras se mueve) */
+@media (max-width: 899px) {
+  .barra-contacto { touch-action: none; cursor: grab; }
+  .barra-contacto__enlace { -webkit-user-drag: none; user-select: none; }
+}
+
+/* Computadora: el mismo botón redondo flotante de WhatsApp que en celular (abajo a la derecha); ya no hay botón en el menú ni "llámanos" en la portada */
+@media (min-width: 900px) {
+  :root { --alto-cabecera: 60px; }
+  .barra-contacto { left: auto; right: 24px; top: auto; bottom: 24px; transform: none; width: auto; background: transparent; border: 0; align-items: flex-end; }
+  .barra-contacto__enlace:not(:first-child) { display: none; }
+  .barra-contacto__enlace:first-child { width: 60px; height: 60px; min-height: 0; padding: 0; border: 0; border-radius: 999px; background: var(--whatsapp); color: #fff; }
+  .barra-contacto__enlace:first-child:hover { background: var(--whatsapp-hover); }
+  .barra-contacto__enlace:first-child .icono { width: 40px; height: 40px; }
+}
+.barra-contacto { touch-action: none; cursor: grab; }
+
+/* Computadora: menos espacio en blanco entre secciones y sin el aviso "Mostrando..." (queda oculto solo a la vista) */
+@media (min-width: 900px) {
+  .seccion { padding-block: 40px; }
+  .seccion__encabezado { margin-bottom: 20px; }
+  .tejido { height: 24px; background-size: 42px 24px; }
+  .filtros__estado { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}
+
+/* Botón flotante de WhatsApp: siempre un círculo perfecto (tamaño fijo, no se estira ni se aplasta) */
+.barra-contacto__enlace:first-child { flex: none; box-sizing: border-box; width: 60px; height: 60px; min-width: 60px; min-height: 60px; aspect-ratio: 1; border-radius: 50%; }
+
+/* Recuadros con el borde verde bosque de la página: formulario, campos y fotos de servicios */
+.formulario { border: 2px solid var(--tinta); }
+.campo input[type="text"], .campo input[type="number"], .campo select, .campo textarea { border: 1.5px solid var(--tinta); }
+.campo input[aria-invalid="true"], .campo select[aria-invalid="true"], .campo textarea[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
+.servicio .marco { border: 1.5px solid var(--tinta); }
+
+/* El botón flotante no se "arrastra como enlace" con el mouse */
+.barra-contacto, .barra-contacto * { -webkit-user-drag: none; user-select: none; }
+
+/* Datos clave de los pasos: mismo peso que el resto del texto (sin negrita) */
+.paso__dato { font-weight: 400; color: var(--cafe-suave); }
+.pasos-ventana .paso__dato { font-weight: 400; color: var(--tinta); }
+
+/* Computadora: títulos de sección 20 % más chicos (en celular ya son más chicos) */
+@media (min-width: 900px) {
+  h2 { font-size: clamp(1.84rem, 1.12rem + 2.88vw, 3.6rem); }
+}
+
+/* Computadora, Cotiza: el formulario es más angosto y va de la altura del título hasta el final del paso 5.
+   El encabezado y la rejilla comparten una sola cuadrícula (la rejilla "se disuelve" y sus hijos se acomodan en ella). */
+@media (min-width: 900px) {
+  .cotizar > .contenedor { display: grid; grid-template-columns: 8fr 5fr; column-gap: 80px; align-items: start; }
+  .cotizar .seccion__encabezado { grid-column: 1; grid-row: 1; }
+  .cotizar__rejilla { display: contents; }
+  .cotizar .pasos__lista { grid-column: 1; grid-row: 2; }
+  .cotizar .formulario { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; position: static; padding: 32px 36px; display: flex; flex-direction: column; justify-content: space-between; }
+}
+
+/* Recuadro de "Otros": borde verde bosque de 2 px y esquinas redondeadas, como los demás recuadros */
+.otros { border: 2px solid var(--tinta); border-radius: 20px; }
+
+/* Celular: el recuadro de "Otros" es más compacto */
+@media (max-width: 899px) {
+  .otros { padding: 14px 16px 16px; border-radius: 16px; text-align: center; }
+  .otros h3 { margin-bottom: 6px; font-size: 1.05rem; line-height: 1.2; text-wrap: balance; }
+  .otros p { margin-bottom: 12px; font-size: 0.9rem; line-height: 1.4; }
+  .otros .boton { min-height: 40px; padding: 8px 22px; font-size: 0.92rem; }
 }

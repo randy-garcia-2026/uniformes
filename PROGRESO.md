@@ -1,4 +1,4 @@
-# Progreso: Uniformes Eli
+# Progreso: Diseño y Confecciones Emmanuel
 
 Última actualización: 26-nov-2026 (foto de bordado y frase de portada).
 
@@ -86,7 +86,7 @@ La línea de bordado `.tejido` ahora separa todas las secciones (6 en total): po
 - **Hecho:** se redujo el espacio en blanco entre secciones en escritorio (relleno de 112 px a 64 px, espacio bajo el título de 64 px a 40 px y "Nuestro oficio" de 72 px a 56 px). Solo escritorio; el celular no cambió. Aprobado por el dueño.
 
 ## Nuestro oficio unido a Lo que hacemos (24-nov-2026)
-Se quitó la sección "Nuestro oficio" (con su ilustración y su banda verde bosque). Su frase ("En Uniformes Eli creemos en el trabajo bien hecho…", marcada [EJEMPLO]) ahora es la introducción de "Lo que hacemos". La página queda con 5 secciones: portada, Lo que hacemos, Prendas, Cómo cotizar y Cotiza tu uniforme, con una línea de bordado entre cada una. Se borraron los estilos que solo usaba esa sección.
+Se quitó la sección "Nuestro oficio" (con su ilustración y su banda verde bosque). Su frase ("En Diseño y Confecciones Emmanuel creemos en el trabajo bien hecho…", marcada [EJEMPLO]) ahora es la introducción de "Lo que hacemos". La página queda con 5 secciones: portada, Lo que hacemos, Prendas, Cómo cotizar y Cotiza tu uniforme, con una línea de bordado entre cada una. Se borraron los estilos que solo usaba esa sección.
 - **Decisión del dueño:** los 5 servicios se quedan como están, sin servicio 6 ni recuadro de relleno. Si algún día ofrece otro servicio real, se agrega.
 - **Pendiente:** actualizar `BRIEF.md` (todavía describe "Nuestro oficio", "Cómo cotizar" como sección aparte y el mapa) y revisar en celular cómo se ve el desplegable de "Lo que hacemos" con la frase nueva.
 

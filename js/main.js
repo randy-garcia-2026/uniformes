@@ -1,4 +1,4 @@
-/* Acciones de la página de Uniformes Eli */
+/* Acciones de la página de Diseño y Confecciones Emmanuel */
 
 /* ==========================================================
    CONFIGURACIÓN: aquí se cambian los datos que se repiten.
@@ -35,10 +35,10 @@ const CONFIG = {
 
   // Ventana de cada prenda: tallas y colores [EJEMPLO], cambiar por los reales
   tallas: "De la S a la XXL",
-  colores: "Azul, negro, blanco y gris; otros colores a elección del cliente",
+  colores: "Azul, negro, blanco, gris y más",
 
   // Mensaje del botón "Cotizar por WhatsApp"
-  mensajeBoton: "Hola, quiero cotizar uniformes con Uniformes Eli."
+  mensajeBoton: "Hola, quiero cotizar uniformes con Diseño y Confecciones Emmanuel."
 };
 
 /* ---------- Rellenar la página con los datos de CONFIG ---------- */
@@ -198,7 +198,7 @@ function activarFormulario() {
 
     // Mensaje armado con los datos del formulario
     const lineas = [
-      "Hola, quiero cotizar uniformes con Uniformes Eli.",
+      "Hola, quiero cotizar uniformes con Diseño y Confecciones Emmanuel.",
       "",
       "Nombre: " + v("nombre"),
       "Uniformes que necesita: " + v("prenda"),
@@ -229,7 +229,7 @@ function activarPrendas() {
   const otros = document.getElementById("otros");
   const otrosWa = document.getElementById("otros-whatsapp");
   if (otrosWa) {
-    otrosWa.href = enlaceWhatsapp("Hola, quiero cotizar un uniforme que no está en el catálogo de Uniformes Eli.");
+    otrosWa.href = enlaceWhatsapp("Hola, quiero cotizar un uniforme que no está en el catálogo de Diseño y Confecciones Emmanuel.");
     otrosWa.target = "_blank";
     otrosWa.rel = "noopener";
   }
@@ -275,7 +275,7 @@ function activarPrendas() {
     document.getElementById("detalle-rubros").textContent = boton.dataset.rubros.split("|").join(", ");
     document.getElementById("detalle-tallas").textContent = CONFIG.tallas;
     document.getElementById("detalle-colores").textContent = CONFIG.colores;
-    const mensaje = "Hola, quiero cotizar esta prenda con Uniformes Eli: " + prendaActual + ".";
+    const mensaje = "Hola, quiero cotizar esta prenda con Diseño y Confecciones Emmanuel: " + prendaActual + ".";
     const wa = document.getElementById("detalle-whatsapp");
     wa.href = enlaceWhatsapp(mensaje);
     wa.target = "_blank";
@@ -325,14 +325,85 @@ function activarAparicion() {
   elementos.forEach(function (el) { observador.observe(el); });
 }
 
-/* ---------- Desplegables solo en celular (Lo que hacemos y los pasos de Cotiza) ---------- */
-function activarServicios() {
-  const cajas = document.querySelectorAll(".desplegable");
-  if (!cajas.length) return;
-  const computadora = window.matchMedia("(min-width: 900px)");
-  function ajustar() { cajas.forEach(function (caja) { caja.open = computadora.matches; }); } // computadora: abiertas; celular: cerradas
-  ajustar();
-  computadora.addEventListener("change", ajustar);
+/* ---------- Servicios: pantalla aparte (dentro de la misma página) ---------- */
+function activarPantallaServicios() {
+  const pantalla = document.getElementById("pantalla-servicios");
+  if (!pantalla || typeof pantalla.showModal !== "function") return;
+
+  function abrir() {
+    if (!pantalla.open) pantalla.showModal();
+    pantalla.scrollTop = 0;
+  }
+  // Cualquier enlace a #servicios abre la pantalla en vez de bajar por la página
+  document.addEventListener("click", function (e) {
+    const enlace = e.target.closest('a[href="#servicios"]');
+    if (!enlace) return;
+    e.preventDefault();
+    abrir();
+  });
+  document.getElementById("servicios-cerrar").addEventListener("click", function () { pantalla.close(); });
+  if (location.hash === "#servicios") abrir();
+}
+
+/* ---------- Pasos de Cotiza: en celular se abren en una ventana pequeña ---------- */
+function activarPasos() {
+  const boton = document.getElementById("pasos-abrir");
+  const ventana = document.getElementById("pasos-ventana");
+  const lista = document.querySelector(".pasos__lista");
+  if (!boton || !ventana || !lista || typeof ventana.showModal !== "function") return;
+  boton.addEventListener("click", function () {
+    // Se copia la lista de pasos (sin la animación de aparecer) dentro de la ventana
+    const copia = lista.cloneNode(true);
+    copia.querySelectorAll("[data-aparece]").forEach(function (el) { el.removeAttribute("data-aparece"); });
+    document.getElementById("pasos-contenido").replaceChildren(copia);
+    ventana.showModal();
+  });
+  document.getElementById("pasos-cerrar").addEventListener("click", function () { ventana.close(); });
+  // Tocar fuera de la ventana también la cierra
+  ventana.addEventListener("click", function (e) { if (e.target === ventana) ventana.close(); });
+}
+
+/* ---------- Botón flotante de WhatsApp: se puede arrastrar a donde sea más cómodo ---------- */
+function activarBotonMovible() {
+  const caja = document.querySelector(".barra-contacto");
+  if (!caja) return;
+  let inicio = null, movido = false;
+
+  caja.addEventListener("pointerdown", function (e) {
+    const r = caja.getBoundingClientRect();
+    inicio = { x: e.clientX, y: e.clientY, izq: r.left, arr: r.top, ancho: r.width, alto: r.height };
+    movido = false;
+    caja.setPointerCapture(e.pointerId);
+  });
+  caja.addEventListener("pointermove", function (e) {
+    if (!inicio) return;
+    const dx = e.clientX - inicio.x, dy = e.clientY - inicio.y;
+    if (!movido && Math.hypot(dx, dy) < 8) return;   // un toque corto no cuenta como arrastre
+    movido = true;
+    // Se queda siempre dentro de la pantalla
+    const izq = Math.min(Math.max(inicio.izq + dx, 4), window.innerWidth - inicio.ancho - 4);
+    const arr = Math.min(Math.max(inicio.arr + dy, 4), window.innerHeight - inicio.alto - 4);
+    caja.style.left = izq + "px";
+    caja.style.top = arr + "px";
+    caja.style.right = "auto";
+    caja.style.bottom = "auto";
+  });
+  function soltar() { inicio = null; }
+  // Con mouse, el navegador intenta "arrastrar el enlace" y cancela el movimiento: se evita
+  caja.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  caja.addEventListener("pointerup", soltar);
+  caja.addEventListener("pointercancel", soltar);
+  // Si se arrastró, no se abre WhatsApp al soltar
+  caja.addEventListener("click", function (e) {
+    if (movido) { e.preventDefault(); e.stopPropagation(); movido = false; }
+  }, true);
+  // Al girar la pantalla o cambiar el ancho, vuelve a su lugar de siempre
+  let anchoAntes = window.innerWidth;   // solo el ancho: en celular el alto cambia al subir o bajar la barra del navegador
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === anchoAntes) return;
+    anchoAntes = window.innerWidth;
+    caja.style.left = caja.style.top = caja.style.right = caja.style.bottom = "";
+  });
 }
 
 document.documentElement.classList.add("js");
@@ -341,4 +412,6 @@ activarMenu();
 activarFormulario();
 activarPrendas();
 activarAparicion();
-activarServicios();
+activarPasos();
+activarBotonMovible();
+activarPantallaServicios();
